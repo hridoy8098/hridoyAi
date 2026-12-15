@@ -1,0 +1,908 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Search,
+  X,
+  CheckCircle2,
+  Info,
+  Bell,
+  Sparkles,
+  Mail,
+  MapPin,
+  Globe,
+  Download,
+  ArrowRight,
+  BriefcaseBusiness,
+  Code2,
+  Star,
+  FileText,
+  Box,
+  PencilLine,
+  MessagesSquare,
+  Settings,
+  ExternalLink,
+  BrainCircuit,
+  PenTool,
+  CloudCog,
+  Send,
+  Check,
+  CheckCheck,
+  Quote,
+  Clock,
+  Sun,
+} from "lucide-react";
+import {
+  SEARCH_INDEX,
+  NOTIFICATIONS,
+  PROJECTS,
+  SERVICES,
+  ARTICLES,
+  TESTIMONIALS,
+  PROFILE,
+  NAV_ITEMS,
+} from "@/lib/data";
+
+export function Toast({ toast }) {
+  if (!toast) return null;
+  const Icon = toast.tone === "info" ? Info : CheckCircle2;
+  return (
+    <div className={`toast toast-${toast.tone || "success"}`} role="status" aria-live="polite">
+      <Icon size={17} strokeWidth={2.3} />
+      <span>{toast.message}</span>
+    </div>
+  );
+}
+
+export function SearchPalette({ open, onClose, onSelect, initialQuery = "" }) {
+  const [query, setQuery] = useState(initialQuery);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (open) {
+      setQuery(initialQuery);
+      const timer = setTimeout(() => inputRef.current?.focus(), 40);
+      return () => clearTimeout(timer);
+    }
+    return undefined;
+  }, [open, initialQuery]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return SEARCH_INDEX.slice(0, 9);
+    return SEARCH_INDEX.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.hint.toLowerCase().includes(q) ||
+        item.type.toLowerCase().includes(q)
+    ).slice(0, 12);
+  }, [query]);
+
+  if (!open) return null;
+
+  return (
+    <div className="modal-backdrop palette-backdrop" onMouseDown={onClose}>
+      <div
+        className="search-palette"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search Hridoy AI"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="palette-input-row">
+          <Search size={20} />
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && results[0]) {
+                onSelect(results[0].action);
+              }
+              if (event.key === "Escape") onClose();
+            }}
+            placeholder="Search sections, projects, skills..."
+            aria-label="Search"
+          />
+          <button type="button" className="palette-close" onClick={onClose} aria-label="Close search">
+            <X size={17} />
+          </button>
+        </div>
+
+        <div className="palette-body">
+          <div className="palette-label">{query.trim() ? "Search results" : "Quick jump"}</div>
+          {results.length === 0 ? (
+            <div className="palette-empty">
+              <div className="palette-empty-icon">
+                <Search size={22} />
+              </div>
+              <strong>No results for “{query}”</strong>
+              <span>Try “portfolio”, “skills”, “React” or “contact”.</span>
+            </div>
+          ) : (
+            <div className="palette-results">
+              {results.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="palette-item"
+                  onClick={() => onSelect(item.action)}
+                >
+                  <span className="palette-item-icon">
+                    <Sparkles size={16} />
+                  </span>
+                  <span className="palette-item-copy">
+                    <strong>{item.title}</strong>
+                    <small>{item.hint}</small>
+                  </span>
+                  <span className="palette-item-type">{item.type}</span>
+                  <ArrowRight size={15} className="palette-item-arrow" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="palette-footer">
+          <span>
+            <kbd>↵</kbd> Select
+          </span>
+          <span>
+            <kbd>esc</kbd> Close
+          </span>
+          <span className="palette-footer-brand">Hridoy AI Search</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function NotificationsPanel({ unreadIds, onMarkAllRead, onClose, onItemClick }) {
+  return (
+    <div className="notifications-panel" role="dialog" aria-label="Notifications">
+      <div className="notif-head">
+        <div>
+          <strong>Notifications</strong>
+          <span>{unreadIds.length > 0 ? `${unreadIds.length} unread updates` : "You're all caught up"}</span>
+        </div>
+        <button type="button" onClick={onMarkAllRead} disabled={unreadIds.length === 0}>
+          Mark all read
+        </button>
+      </div>
+      <div className="notif-list">
+        {NOTIFICATIONS.map((item) => {
+          const unread = unreadIds.includes(item.id);
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`notif-item ${unread ? "unread" : ""}`}
+              onClick={() => onItemClick(item)}
+            >
+              <span className={`notif-dot tone-${item.tone}`} />
+              <span className="notif-copy">
+                <strong>{item.title}</strong>
+                <span>{item.body}</span>
+                <small>{item.time}</small>
+              </span>
+              {unread && <span className="notif-unread-dot" />}
+            </button>
+          );
+        })}
+      </div>
+      <button type="button" className="notif-close-row" onClick={onClose}>
+        Close notifications
+      </button>
+    </div>
+  );
+}
+
+function ContactForm({ onSent, compact = false }) {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const submit = (event) => {
+    event.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+    onSent?.(form);
+    setForm({ name: "", email: "", message: "" });
+  };
+
+  return (
+    <form className={`contact-form ${compact ? "compact" : ""}`} onSubmit={submit}>
+      <label>
+        <span>Your name</span>
+        <input
+          value={form.name}
+          onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
+          placeholder="e.g. Alex Morgan"
+          required
+        />
+      </label>
+      <label>
+        <span>Email address</span>
+        <input
+          type="email"
+          value={form.email}
+          onChange={(event) => setForm((prev) => ({ ...prev, email: event.target.value }))}
+          placeholder="you@company.com"
+          required
+        />
+      </label>
+      <label className="contact-form-full">
+        <span>Message</span>
+        <textarea
+          value={form.message}
+          onChange={(event) => setForm((prev) => ({ ...prev, message: event.target.value }))}
+          placeholder="Tell Hridoy about your project or idea..."
+          rows={compact ? 3 : 4}
+          required
+        />
+      </label>
+      <div className="contact-form-actions contact-form-full">
+        <button type="submit" className="btn-primary">
+          <Send size={15} />
+          Send message
+        </button>
+        <a className="btn-ghost" href={`mailto:${PROFILE.email}`}>
+          <Mail size={15} />
+          Email directly
+        </a>
+      </div>
+    </form>
+  );
+}
+
+function ContactDetails() {
+  return (
+    <div className="contact-details">
+      <div className="contact-person">
+        <span className="contact-avatar-ring">
+          <img src="/assets/avatar.jpg" alt={PROFILE.name} />
+        </span>
+        <div>
+          <strong>{PROFILE.name}</strong>
+          <span>{PROFILE.title}</span>
+          <small>
+            <i className="online-dot" /> Available for new projects
+          </small>
+        </div>
+      </div>
+      <div className="contact-info-list">
+        <a href={`mailto:${PROFILE.email}`}>
+          <span>
+            <Mail size={16} />
+          </span>
+          {PROFILE.email}
+        </a>
+        <div>
+          <span>
+            <MapPin size={16} />
+          </span>
+          {PROFILE.location}
+        </div>
+        <a href="https://hridoyhussain.dev/" target="_blank" rel="noreferrer">
+          <span>
+            <Globe size={16} />
+          </span>
+          {PROFILE.website}
+        </a>
+      </div>
+      <p className="contact-note">
+        Usually replies within a few hours. Share a few details about your idea and Hridoy will get
+        back to you with next steps.
+      </p>
+    </div>
+  );
+}
+
+export function ContactModal({ open, onClose, onSent }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div className="modal-backdrop" onMouseDown={onClose}>
+      <div
+        className="contact-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Contact Hridoy"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Close contact">
+          <X size={19} />
+        </button>
+        <div className="contact-modal-left">
+          <div className="modal-kicker">Let’s build something</div>
+          <h2>Get in touch</h2>
+          <p className="contact-lead">
+            Have a project, a role or a wild idea? Send a message and let’s make it real.
+          </p>
+          <ContactDetails />
+        </div>
+        <div className="contact-modal-right">
+          <ContactForm
+            onSent={(form) => {
+              onSent?.(form);
+              onClose();
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const SECTION_ICONS = {
+  portfolio: BriefcaseBusiness,
+  projects: Code2,
+  skills: Star,
+  resume: FileText,
+  services: Box,
+  blog: PencilLine,
+  testimonials: MessagesSquare,
+  settings: Settings,
+  contact: Mail,
+};
+
+const SKILL_GROUPS = [
+  {
+    title: "Frontend",
+    color: "#22d3ee",
+    items: [
+      { name: "React", value: 85 },
+      { name: "Next.js", value: 80 },
+      { name: "Vue.js", value: 78 },
+    ],
+  },
+  {
+    title: "Backend",
+    color: "#3b82f6",
+    items: [
+      { name: "Laravel", value: 90 },
+      { name: "PHP", value: 86 },
+      { name: "FastAPI", value: 76 },
+      { name: "Java", value: 72 },
+    ],
+  },
+  {
+    title: "AI & Data",
+    color: "#a78bfa",
+    items: [
+      { name: "Python", value: 75 },
+      { name: "LLM Apps", value: 82 },
+      { name: "RAG Pipelines", value: 78 },
+    ],
+  },
+];
+
+const SERVICE_ICONS = [Code2, BrainCircuit, PenTool, CloudCog];
+
+function ProjectCard({ project }) {
+  return (
+    <article className="project-tile">
+      <div className="project-tile-visual" style={{ background: project.gradient }}>
+        <span className="project-tile-glyph">{project.glyph}</span>
+        <span className="project-tile-year">{project.year}</span>
+      </div>
+      <div className="project-tile-body">
+        <div className="project-tile-top">
+          <span>{project.category}</span>
+          <ExternalLink size={14} />
+        </div>
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <div className="project-tile-stack">
+          {project.stack.map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function SettingsToggle({ label, hint, checked, onChange }) {
+  return (
+    <button type="button" className="settings-row" onClick={onChange} aria-pressed={checked}>
+      <span>
+        <strong>{label}</strong>
+        <small>{hint}</small>
+      </span>
+      <span className={`toggle ${checked ? "on" : ""}`}>
+        <span />
+      </span>
+    </button>
+  );
+}
+
+function SectionContent({
+  section,
+  onAskAI,
+  onDownloadResume,
+  onNavigateSection,
+  onSentContact,
+  glowOn,
+  onToggleGlow,
+  onResetDashboard,
+}) {
+  const [voiceReplies, setVoiceReplies] = useState(true);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [emailDigest, setEmailDigest] = useState(true);
+
+  if (section === "portfolio") {
+    return (
+      <div className="sheet-content">
+        <div className="portfolio-hero">
+          <div>
+            <span className="sheet-pill">Available for work</span>
+            <h3>
+              I build modern web apps, <span>AI products</span> and digital experiences.
+            </h3>
+            <p>
+              Full-stack developer and AI engineer with 3+ years of experience turning ideas into
+              fast, reliable and beautiful products.
+            </p>
+            <div className="sheet-actions">
+              <button type="button" className="btn-primary" onClick={() => onAskAI("Show me my portfolio and latest projects")}>
+                <Sparkles size={15} />
+                Ask Hridoy AI
+              </button>
+              <button type="button" className="btn-ghost" onClick={() => onNavigateSection("projects")}>
+                Explore projects
+                <ArrowRight size={15} />
+              </button>
+            </div>
+          </div>
+          <div className="portfolio-hero-art">
+            <img src="/assets/portfolio-thumb.jpg" alt="Portfolio preview on a laptop" />
+          </div>
+        </div>
+
+        <div className="stat-strip">
+          <div>
+            <strong>20+</strong>
+            <span>Projects shipped</span>
+          </div>
+          <div>
+            <strong>3+</strong>
+            <span>Years experience</span>
+          </div>
+          <div>
+            <strong>12</strong>
+            <span>Happy clients</span>
+          </div>
+          <div>
+            <strong>85%</strong>
+            <span>Learning progress</span>
+          </div>
+        </div>
+
+        <h4 className="sheet-subtitle">Featured work</h4>
+        <div className="project-grid two">
+          {PROJECTS.slice(0, 2).map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (section === "projects") {
+    return (
+      <div className="sheet-content">
+        <div className="sheet-intro-row">
+          <p>
+            A selection of recent products across AI, commerce and developer tooling. Every project
+            is designed, engineered and shipped end-to-end.
+          </p>
+          <button type="button" className="btn-ghost small" onClick={() => onAskAI("Show me my portfolio and latest projects")}>
+            <Sparkles size={14} />
+            Show in chat
+          </button>
+        </div>
+        <div className="project-grid">
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (section === "skills") {
+    return (
+      <div className="sheet-content">
+        <div className="sheet-intro-row">
+          <p>Technologies Hridoy uses every day to design, build and ship complete products.</p>
+          <button type="button" className="btn-ghost small" onClick={() => onAskAI("Show me my skills")}>
+            <Sparkles size={14} />
+            Show in chat
+          </button>
+        </div>
+        <div className="skill-groups">
+          {SKILL_GROUPS.map((group) => (
+            <div className="skill-group" key={group.title}>
+              <div className="skill-group-head">
+                <span className="skill-group-dot" style={{ background: group.color }} />
+                <h4>{group.title}</h4>
+              </div>
+              {group.items.map((item) => (
+                <div className="skill-meter" key={item.name}>
+                  <div className="skill-meter-head">
+                    <span>{item.name}</span>
+                    <span>{item.value}%</span>
+                  </div>
+                  <div className="skill-meter-track">
+                    <span
+                      className="skill-meter-fill"
+                      style={{ width: `${item.value}%`, background: group.color }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="toolbelt">
+          <h4 className="sheet-subtitle">Toolbelt</h4>
+          <div className="toolbelt-tags">
+            {["Tailwind CSS", "TypeScript", "Node.js", "MySQL", "PostgreSQL", "Docker", "Git", "REST APIs", "LangChain", "OpenAI"].map(
+              (tag) => (
+                <span key={tag}>{tag}</span>
+              )
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (section === "resume") {
+    return (
+      <div className="sheet-content resume-sheet">
+        <div className="resume-top">
+          <div>
+            <h3>{PROFILE.name}</h3>
+            <p>{PROFILE.title}</p>
+            <div className="resume-meta">
+              <span>
+                <MapPin size={13} /> {PROFILE.location}
+              </span>
+              <span>
+                <Mail size={13} /> {PROFILE.email}
+              </span>
+              <span>
+                <Globe size={13} /> {PROFILE.website}
+              </span>
+            </div>
+          </div>
+          <button type="button" className="btn-primary" onClick={onDownloadResume}>
+            <Download size={15} />
+            Download Resume
+          </button>
+        </div>
+
+        <div className="resume-block">
+          <h4>Profile</h4>
+          <p>
+            Full-stack developer and AI engineer building modern web applications, AI solutions and
+            digital products. I care about clean architecture, thoughtful design and measurable
+            outcomes.
+          </p>
+        </div>
+
+        <div className="resume-block">
+          <h4>Experience</h4>
+          <div className="resume-timeline">
+            <div>
+              <span className="resume-dot" />
+              <div>
+                <div className="resume-role">
+                  <strong>Full-Stack Developer &amp; AI Engineer</strong>
+                  <span>2023 — Present</span>
+                </div>
+                <small>Freelance / Remote</small>
+                <ul>
+                  <li>Designed and shipped 20+ web and AI products for startups and founders.</li>
+                  <li>Built responsive interfaces, scalable APIs and automated data pipelines.</li>
+                  <li>Integrated LLM workflows that reduced manual processing time by up to 60%.</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <span className="resume-dot" />
+              <div>
+                <div className="resume-role">
+                  <strong>Web Developer</strong>
+                  <span>2021 — 2023</span>
+                </div>
+                <small>Product Studio</small>
+                <ul>
+                  <li>Delivered Laravel and Vue.js platforms for clients across commerce and education.</li>
+                  <li>Improved Core Web Vitals and accessibility across the product suite.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="resume-grid">
+          <div className="resume-block">
+            <h4>Core Skills</h4>
+            <div className="toolbelt-tags">
+              {["React", "Next.js", "Vue.js", "Laravel", "PHP", "Python", "FastAPI", "Java"].map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          </div>
+          <div className="resume-block">
+            <h4>Education</h4>
+            <strong className="resume-edu">B.Sc. in Computer Science &amp; Engineering</strong>
+            <p className="resume-edu-sub">Focus on software systems and machine learning.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (section === "services") {
+    return (
+      <div className="sheet-content">
+        <div className="sheet-intro-row">
+          <p>From first sketch to production launch — here is how Hridoy can help your team.</p>
+        </div>
+        <div className="service-grid">
+          {SERVICES.map((service, index) => {
+            const Icon = SERVICE_ICONS[index];
+            return (
+              <article className="service-card" key={service.title}>
+                <span className="service-icon">
+                  <Icon size={22} />
+                </span>
+                <span className="service-tag">{service.tag}</span>
+                <h3>{service.title}</h3>
+                <p>{service.desc}</p>
+                <button type="button" onClick={() => onNavigateSection("contact")}>
+                  Start a project <ArrowRight size={14} />
+                </button>
+              </article>
+            );
+          })}
+        </div>
+        <div className="sheet-banner">
+          <div>
+            <strong>Have something else in mind?</strong>
+            <span>Tell Hridoy AI what you need and get an instant starting point.</span>
+          </div>
+          <button type="button" className="btn-primary" onClick={() => onAskAI("What services do you offer?")}>
+            <Sparkles size={15} />
+            Ask Hridoy AI
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (section === "blog") {
+    return (
+      <div className="sheet-content">
+        <div className="sheet-intro-row">
+          <p>Notes on building AI products, modern full-stack engineering and delightful interfaces.</p>
+        </div>
+        <div className="article-list">
+          {ARTICLES.map((article, index) => (
+            <article className="article-card" key={article.title}>
+              <div className={`article-number n${index + 1}`}>0{index + 1}</div>
+              <div className="article-copy">
+                <div className="article-meta">
+                  <span className="article-tag">{article.tag}</span>
+                  <span>{article.date}</span>
+                  <span>
+                    <Clock size={12} /> {article.read}
+                  </span>
+                </div>
+                <h3>{article.title}</h3>
+                <p>{article.excerpt}</p>
+              </div>
+              <button type="button" className="article-read" onClick={() => onAskAI(`Tell me about ${article.title}`)}>
+                Read <ArrowRight size={14} />
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (section === "testimonials") {
+    return (
+      <div className="sheet-content">
+        <div className="sheet-intro-row">
+          <p>Kind words from founders, product leaders and teams Hridoy has worked with.</p>
+        </div>
+        <div className="testimonial-grid">
+          {TESTIMONIALS.map((item) => (
+            <article className="testimonial-card" key={item.name}>
+              <Quote size={24} className="testimonial-quote" />
+              <p>“{item.quote}”</p>
+              <div className="testimonial-person">
+                <span className="testimonial-avatar">{item.name.charAt(0)}</span>
+                <div>
+                  <strong>{item.name}</strong>
+                  <span>{item.role}</span>
+                </div>
+                <div className="testimonial-stars">★★★★★</div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="stat-strip compact">
+          <div>
+            <strong>4.9/5</strong>
+            <span>Average rating</span>
+          </div>
+          <div>
+            <strong>12</strong>
+            <span>Happy clients</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Would work again</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (section === "settings") {
+    return (
+      <div className="sheet-content settings-sheet">
+        <div className="settings-group">
+          <h4>Appearance</h4>
+          <SettingsToggle
+            label="Ambient glow effects"
+            hint="Soft blue lighting behind panels and portraits."
+            checked={glowOn}
+            onChange={onToggleGlow}
+          />
+          <SettingsToggle
+            label="Auto-play voice overviews"
+            hint="Start the waveform automatically for new AI replies."
+            checked={autoPlay}
+            onChange={() => setAutoPlay((v) => !v)}
+          />
+        </div>
+        <div className="settings-group">
+          <h4>Assistant</h4>
+          <SettingsToggle
+            label="Voice replies"
+            hint="Read AI responses out loud when audio is available."
+            checked={voiceReplies}
+            onChange={() => setVoiceReplies((v) => !v)}
+          />
+          <SettingsToggle
+            label="Email digest"
+            hint="Weekly summary of learning progress and completed goals."
+            checked={emailDigest}
+            onChange={() => setEmailDigest((v) => !v)}
+          />
+        </div>
+        <div className="settings-group">
+          <h4>Workspace</h4>
+          <div className="settings-action-row">
+            <div>
+              <strong>Reset dashboard</strong>
+              <small>Restore the default conversation and today’s goals.</small>
+            </div>
+            <button type="button" className="btn-ghost small" onClick={onResetDashboard}>
+              Reset
+            </button>
+          </div>
+        </div>
+        <div className="settings-about">
+          <div className="settings-about-icon">
+            <Sun size={19} />
+          </div>
+          <div>
+            <strong>Hridoy AI Dashboard</strong>
+            <span>Version 2.4 · Built with Next.js · Designed for focus and flow.</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (section === "contact") {
+    return (
+      <div className="sheet-content contact-sheet">
+        <div className="contact-sheet-info">
+          <ContactDetails />
+        </div>
+        <div className="contact-sheet-form">
+          <ContactForm compact onSent={onSentContact} />
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
+
+export function SectionSheet({
+  section,
+  onClose,
+  onAskAI,
+  onDownloadResume,
+  onNavigateSection,
+  onSentContact,
+  glowOn,
+  onToggleGlow,
+  onResetDashboard,
+}) {
+  const sheetBodyRef = useRef(null);
+
+  useEffect(() => {
+    if (!section) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [section, onClose]);
+
+  useEffect(() => {
+    sheetBodyRef.current?.scrollTo({ top: 0 });
+  }, [section]);
+
+  if (!section) return null;
+  const item = NAV_ITEMS.find((nav) => nav.id === section);
+  const Icon = SECTION_ICONS[section] || Sparkles;
+
+  return (
+    <div className="sheet-backdrop" onMouseDown={onClose}>
+      <div
+        className={`section-sheet sheet-${section}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={item?.label || "Section"}
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="sheet-head">
+          <div className="sheet-head-left">
+            <span className="sheet-head-icon">
+              <Icon size={21} />
+            </span>
+            <div>
+              <div className="sheet-kicker">Hridoy AI · Workspace</div>
+              <h2>{item?.label}</h2>
+            </div>
+          </div>
+          <button type="button" className="modal-close static" onClick={onClose} aria-label="Close panel">
+            <X size={19} />
+          </button>
+        </div>
+
+        <div className="sheet-body" ref={sheetBodyRef}>
+          <SectionContent
+            section={section}
+            onAskAI={onAskAI}
+            onDownloadResume={onDownloadResume}
+            onNavigateSection={onNavigateSection}
+            onSentContact={onSentContact}
+            glowOn={glowOn}
+            onToggleGlow={onToggleGlow}
+            onResetDashboard={onResetDashboard}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
