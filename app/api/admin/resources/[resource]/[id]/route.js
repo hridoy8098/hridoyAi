@@ -1,5 +1,5 @@
 import { dbQuery } from "@/lib/db";
-import { getAdminSession } from "@/lib/auth";
+import { getAdminSession, requireCsrf } from "@/lib/auth";
 import {
   getRecordId,
   getResource,
@@ -11,6 +11,9 @@ export const dynamic = "force-dynamic";
 export async function PATCH(request, { params }) {
   const session = await getAdminSession();
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!requireCsrf(request)) {
+    return Response.json({ error: "CSRF token mismatch." }, { status: 403 });
+  }
 
   const { resource: name, id: rawId } = await params;
   const resource = getResource(name);
@@ -53,6 +56,9 @@ export async function PATCH(request, { params }) {
 export async function DELETE(request, { params }) {
   const session = await getAdminSession();
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!requireCsrf(request)) {
+    return Response.json({ error: "CSRF token mismatch." }, { status: 403 });
+  }
 
   const { resource: name, id: rawId } = await params;
   const resource = getResource(name);

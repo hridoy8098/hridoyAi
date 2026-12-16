@@ -1,5 +1,5 @@
 import { dbQuery } from "@/lib/db";
-import { getAdminSession } from "@/lib/auth";
+import { getAdminSession, requireCsrf } from "@/lib/auth";
 import {
   getResource,
   normalizeCreate,
@@ -29,6 +29,9 @@ export async function GET(request, { params }) {
 export async function POST(request, { params }) {
   const session = await getAdminSession();
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!requireCsrf(request)) {
+    return Response.json({ error: "CSRF token mismatch." }, { status: 403 });
+  }
 
   const { resource: name } = await params;
   const resource = getResource(name);

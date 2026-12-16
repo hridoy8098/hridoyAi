@@ -1,22 +1,22 @@
-/* ── Hridoy AI admin console ─────────────────────────────────────────────── */
+﻿/* â”€â”€ Hridoy AI admin console â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-shell,
 .admin-login-shell {
-  --adm-bg: #020817;
-  --adm-panel: rgba(7, 21, 45, 0.82);
-  --adm-panel-solid: #07152d;
-  --adm-panel-soft: rgba(6, 18, 39, 0.62);
-  --adm-border: rgba(72, 126, 208, 0.2);
-  --adm-border-bright: rgba(59, 130, 246, 0.42);
-  --adm-text: #eaf2ff;
-  --adm-muted: #93a7c9;
-  --adm-faint: #6b7f9f;
+  --adm-bg: #000000;
+  --adm-panel: #0a0a0a;
+  --adm-panel-solid: #111111;
+  --adm-panel-soft: #1a1a1a;
+  --adm-border: rgba(255, 255, 255, 0.02);
+  --adm-border-bright: rgba(59, 130, 246, 0.3);
+  --adm-text: #fafafa;
+  --adm-muted: #a3a3a3;
+  --adm-faint: #737373;
   --adm-blue: #3b82f6;
-  --adm-cyan: #22d3ee;
-  --adm-mint: #2ee6a6;
-  --adm-amber: #fbbf24;
-  --adm-red: #fb7185;
-  --adm-violet: #a78bfa;
+  --adm-cyan: #06b6d4;
+  --adm-mint: #22c55e;
+  --adm-amber: #f59e0b;
+  --adm-red: #ef4444;
+  --adm-violet: #a855f7;
   color-scheme: dark;
   color: var(--adm-text);
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -89,7 +89,7 @@
   }
 }
 
-/* ── Shared controls ─────────────────────────────────────────────────────── */
+/* â”€â”€ Shared controls â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-btn {
   display: inline-flex;
@@ -133,24 +133,24 @@
 }
 
 .admin-btn-ghost {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.02);
   border-color: rgba(148, 180, 230, 0.18);
   color: #c9d9f3;
 }
 
 .admin-btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
   border-color: rgba(148, 180, 230, 0.3);
 }
 
 .admin-btn-danger {
   color: #fecdd3;
   border-color: rgba(251, 113, 133, 0.24);
-  background: rgba(244, 63, 94, 0.08);
+  background: rgba(239, 68, 68, 0.08);
 }
 
 .admin-btn-danger:hover:not(:disabled) {
-  background: rgba(244, 63, 94, 0.16);
+  background: rgba(239, 68, 68, 0.16);
   border-color: rgba(251, 113, 133, 0.4);
 }
 
@@ -180,13 +180,13 @@
 }
 
 .admin-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(148, 180, 230, 0.16);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--adm-border);
   color: #fff;
 }
 
 .admin-icon-btn.is-danger:hover {
-  background: rgba(244, 63, 94, 0.12);
+  background: rgba(239, 68, 68, 0.12);
   border-color: rgba(251, 113, 133, 0.24);
   color: #fda4af;
 }
@@ -297,7 +297,7 @@
 }
 
 .admin-input-icon .admin-input-action:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
   color: #fff;
 }
 
@@ -339,7 +339,7 @@
   padding: 10px 12px;
   border: 1px solid rgba(251, 113, 133, 0.3);
   border-radius: 9px;
-  background: rgba(244, 63, 94, 0.08);
+  background: rgba(239, 68, 68, 0.08);
   color: #fecdd3;
   font-size: 12px;
   line-height: 1.5;
@@ -367,7 +367,7 @@
   height: 21px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.02);
   padding: 2px;
   transition: background 0.18s ease;
 }
@@ -377,7 +377,7 @@
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: #dbeafe;
+  background: var(--adm-text);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
   transition: transform 0.18s ease;
 }
@@ -444,7 +444,7 @@
   height: 6px;
   width: 100%;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
   overflow: hidden;
 }
 
@@ -464,8 +464,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 1px solid rgba(96, 165, 250, 0.28);
-  background: linear-gradient(135deg, #123a78, #0b1e3e);
+  border: 1px solid var(--adm-border);
+  background: linear-gradient(135deg, #0d0d0d, #050505);
   color: #bfdbfe;
   font-size: 11.5px;
   font-weight: 700;
@@ -478,7 +478,7 @@
   white-space: nowrap;
 }
 
-/* ── Login ───────────────────────────────────────────────────────────────── */
+/* â”€â”€ Login â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-login-shell {
   position: relative;
@@ -488,9 +488,9 @@
   padding: 32px;
   overflow: hidden;
   background:
-    radial-gradient(900px 600px at 82% 0%, rgba(37, 99, 235, 0.22), transparent 62%),
-    radial-gradient(700px 520px at 8% 100%, rgba(34, 211, 238, 0.08), transparent 62%),
-    #020817;
+    radial-gradient(900px 600px at 82% 0%, rgba(59, 130, 246, 0.15), transparent 62%),
+    radial-gradient(700px 520px at 8% 100%, rgba(6, 182, 212, 0.05), transparent 62%),
+    #000000;
 }
 
 .admin-login-glow {
@@ -505,7 +505,7 @@
   height: 420px;
   top: -160px;
   right: 12%;
-  background: rgba(37, 99, 235, 0.24);
+  background: rgba(59, 130, 246, 0.15);
 }
 
 .admin-login-glow-b {
@@ -513,7 +513,7 @@
   height: 380px;
   bottom: -180px;
   left: 6%;
-  background: rgba(34, 211, 238, 0.1);
+  background: rgba(6, 182, 212, 0.05);
 }
 
 .admin-login-card {
@@ -522,12 +522,12 @@
   width: min(980px, 100%);
   display: grid;
   grid-template-columns: 1.04fr 0.96fr;
-  border: 1px solid rgba(96, 165, 250, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.02);
   border-radius: 24px;
   overflow: hidden;
-  background: rgba(5, 16, 36, 0.82);
+  background: #0a0a0a;
   backdrop-filter: blur(24px);
-  box-shadow: 0 50px 140px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  box-shadow: 0 50px 140px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
 }
 
 .admin-login-intro {
@@ -537,12 +537,12 @@
   justify-content: space-between;
   gap: 36px;
   padding: 42px 40px;
-  border-right: 1px solid rgba(96, 165, 250, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.02);
   background:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    radial-gradient(120% 100% at 0% 0%, rgba(37, 99, 235, 0.32), transparent 56%),
-    linear-gradient(160deg, rgba(12, 32, 68, 0.92), rgba(4, 12, 28, 0.6));
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    radial-gradient(120% 100% at 0% 0%, rgba(59, 130, 246, 0.2), transparent 56%),
+    linear-gradient(160deg, #0d0d0d, #050505);
   background-size: 40px 40px, 40px 40px, auto, auto;
   overflow: hidden;
 }
@@ -555,8 +555,8 @@
   right: -140px;
   bottom: -140px;
   border-radius: 50%;
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  box-shadow: 0 0 0 40px rgba(34, 211, 238, 0.035), 0 0 0 90px rgba(34, 211, 238, 0.02);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  box-shadow: 0 0 0 40px rgba(6, 182, 212, 0.03), 0 0 0 90px rgba(6, 182, 212, 0.015);
   pointer-events: none;
 }
 
@@ -643,7 +643,7 @@
   align-items: center;
   gap: 11px;
   font-size: 11.5px;
-  color: #b9cbe7;
+  color: var(--adm-muted);
 }
 
 .admin-login-points li span {
@@ -653,10 +653,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  border: 1px solid rgba(59, 130, 246, 0.2);
   border-radius: 6px;
-  background: rgba(37, 99, 235, 0.1);
-  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--adm-blue);
   font-size: 9px;
   font-weight: 600;
 }
@@ -667,7 +667,7 @@
   justify-content: center;
   gap: 24px;
   padding: 42px 38px;
-  background: rgba(4, 13, 30, 0.55);
+  background: #0a0a0a;
 }
 
 .admin-login-form-head h2 {
@@ -691,7 +691,7 @@
 
 .admin-login-form .admin-field > span {
   font-size: 11.5px;
-  color: #b4c6e2;
+  color: var(--adm-muted);
 }
 
 .admin-login-form input {
@@ -714,7 +714,7 @@
   flex-direction: column;
   gap: 12px;
   padding-top: 18px;
-  border-top: 1px solid rgba(96, 165, 250, 0.14);
+  border-top: 1px solid var(--adm-border);
 }
 
 .admin-login-foot p {
@@ -728,7 +728,7 @@
   padding: 1px 5px;
   border: 1px solid rgba(96, 165, 250, 0.2);
   border-radius: 5px;
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(59, 130, 246, 0.1);
   color: #bfdbfe;
   font-size: 10px;
 }
@@ -743,10 +743,10 @@
 }
 
 .admin-back-link:hover {
-  color: #dbeafe;
+  color: var(--adm-text);
 }
 
-/* ── Shell & sidebar ─────────────────────────────────────────────────────── */
+/* â”€â”€ Shell & sidebar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-shell {
   min-height: 100vh;
@@ -861,7 +861,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.02);
   color: #8ba4c9;
 }
 
@@ -875,7 +875,7 @@
   min-width: 20px;
   padding: 2px 6px;
   border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.22);
+  border: 1px solid var(--adm-border);
   background: rgba(37, 99, 235, 0.16);
   color: #bfdbfe;
   font-size: 9.5px;
@@ -935,7 +935,7 @@
   padding: 11px 10px;
   border: 1px solid rgba(96, 165, 250, 0.15);
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .admin-user-avatar {
@@ -1089,7 +1089,7 @@
   flex: 1;
 }
 
-/* ── Shared panels ───────────────────────────────────────────────────────── */
+/* â”€â”€ Shared panels â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-panel {
   border: 1px solid var(--adm-border);
@@ -1199,7 +1199,7 @@
   margin-bottom: 4px;
   border: 1px solid rgba(96, 165, 250, 0.2);
   border-radius: 14px;
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(59, 130, 246, 0.08);
   color: #7fb2ff;
 }
 
@@ -1221,7 +1221,7 @@
   margin-top: 8px;
 }
 
-/* ── Overview ────────────────────────────────────────────────────────────── */
+/* â”€â”€ Overview â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-overview {
   display: flex;
@@ -1371,7 +1371,7 @@
   display: block;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid rgba(148, 180, 230, 0.1);
+  border-top: 1px solid var(--adm-border);
   font-size: 10px;
   color: var(--adm-faint);
 }
@@ -1408,7 +1408,7 @@
 }
 
 .admin-recent-message:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.02);
   border-color: rgba(96, 165, 250, 0.12);
 }
 
@@ -1492,8 +1492,8 @@
 }
 
 .admin-quick-list button:hover {
-  background: rgba(255, 255, 255, 0.035);
-  border-color: rgba(96, 165, 250, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--adm-border);
 }
 
 .admin-quick-icon {
@@ -1505,7 +1505,7 @@
   justify-content: center;
   border-radius: 9px;
   border: 1px solid rgba(96, 165, 250, 0.18);
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(59, 130, 246, 0.1);
   color: #7fb2ff;
 }
 
@@ -1518,7 +1518,7 @@
 .admin-quick-icon.accent-cyan {
   color: #67e8f9;
   border-color: rgba(34, 211, 238, 0.2);
-  background: rgba(34, 211, 238, 0.08);
+  background: rgba(6, 182, 212, 0.05);
 }
 
 .admin-quick-icon.accent-amber {
@@ -1561,7 +1561,7 @@
   align-items: center;
   gap: 12px;
   padding: 9px 2px;
-  border-bottom: 1px solid rgba(148, 180, 230, 0.07);
+  border-bottom: 1px solid var(--adm-border);
 }
 
 .admin-pipeline-row:last-child {
@@ -1576,10 +1576,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(96, 165, 250, 0.16);
+  border: 1px solid var(--adm-border);
   border-radius: 7px;
-  background: linear-gradient(135deg, #1e3a8a, #4c1d95);
-  color: #dbeafe;
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: var(--adm-text);
   font-size: 9px;
   font-weight: 600;
   overflow: hidden;
@@ -1627,7 +1627,7 @@
 }
 
 .admin-featured-tag.is-muted {
-  color: #5f7394;
+  color: var(--adm-faint);
 }
 
 .admin-profile-snapshot {
@@ -1687,9 +1687,9 @@
   gap: 7px;
   margin: 15px 0;
   padding: 13px;
-  border: 1px solid rgba(148, 180, 230, 0.1);
+  border: 1px solid var(--adm-border);
   border-radius: 10px;
-  background: rgba(2, 10, 25, 0.35);
+  background: var(--adm-panel-solid);
   text-align: left;
 }
 
@@ -1710,7 +1710,7 @@
   color: #6581aa;
 }
 
-/* ── Toolbars & tables ───────────────────────────────────────────────────── */
+/* â”€â”€ Toolbars & tables â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-toolbar {
   display: flex;
@@ -1718,7 +1718,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 15px 17px;
-  border-bottom: 1px solid rgba(148, 180, 230, 0.1);
+  border-bottom: 1px solid var(--adm-border);
 }
 
 .admin-toolbar-wrap {
@@ -1773,9 +1773,9 @@
 
 .admin-table th {
   padding: 11px 16px;
-  border-bottom: 1px solid rgba(148, 180, 230, 0.1);
-  background: rgba(2, 10, 25, 0.35);
-  color: #6f86a8;
+  border-bottom: 1px solid var(--adm-border);
+  background: var(--adm-panel-solid);
+  color: var(--adm-faint);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -1790,7 +1790,7 @@
 
 .admin-table td {
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(148, 180, 230, 0.07);
+  border-bottom: 1px solid var(--adm-border);
   vertical-align: middle;
 }
 
@@ -1799,7 +1799,7 @@
 }
 
 .admin-table tbody tr:hover {
-  background: rgba(37, 99, 235, 0.045);
+  background: rgba(59, 130, 246, 0.05);
 }
 
 .admin-table tbody tr:last-child td {
@@ -1820,10 +1820,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(96, 165, 250, 0.16);
+  border: 1px solid var(--adm-border);
   border-radius: 7px;
-  background: linear-gradient(135deg, #1e3a8a, #4c1d95);
-  color: #dbeafe;
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: var(--adm-text);
   font-size: 9.5px;
   font-weight: 600;
   overflow: hidden;
@@ -1840,7 +1840,7 @@
   display: block;
   font-size: 12px;
   font-weight: 500;
-  color: #e4eeff;
+  color: var(--adm-text);
   white-space: nowrap;
 }
 
@@ -1861,10 +1861,10 @@
 
 .admin-stack span {
   padding: 2px 6px;
-  border: 1px solid rgba(96, 165, 250, 0.14);
+  border: 1px solid var(--adm-border);
   border-radius: 5px;
-  background: rgba(37, 99, 235, 0.08);
-  color: #a9c5ec;
+  background: rgba(59, 130, 246, 0.08);
+  color: var(--adm-muted);
   font-size: 9px;
   line-height: 1.4;
   white-space: nowrap;
@@ -1879,7 +1879,7 @@
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
-  color: #536889;
+  color: var(--adm-faint);
   cursor: pointer;
 }
 
@@ -1894,7 +1894,7 @@
 
 .admin-order {
   font-size: 10.5px;
-  color: #6f86a8;
+  color: var(--adm-faint);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1909,7 +1909,7 @@
   justify-content: flex-end;
 }
 
-/* ── Services ────────────────────────────────────────────────────────────── */
+/* â”€â”€ Services â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-service-grid {
   display: grid;
@@ -1949,7 +1949,7 @@
   justify-content: center;
   border: 1px solid rgba(96, 165, 250, 0.2);
   border-radius: 9px;
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(59, 130, 246, 0.1);
   color: #7fb2ff;
 }
 
@@ -1961,8 +1961,8 @@
 
 .admin-service-icon.icon-bot {
   color: #67e8f9;
-  border-color: rgba(34, 211, 238, 0.22);
-  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(6, 182, 212, 0.15);
+  background: rgba(6, 182, 212, 0.05);
 }
 
 .admin-service-icon.icon-network {
@@ -1985,10 +1985,10 @@
 
 .admin-tag {
   padding: 2px 7px;
-  border: 1px solid rgba(96, 165, 250, 0.16);
+  border: 1px solid var(--adm-border);
   border-radius: 999px;
-  background: rgba(37, 99, 235, 0.08);
-  color: #a9c5ec;
+  background: rgba(59, 130, 246, 0.08);
+  color: var(--adm-muted);
   font-size: 9px;
   font-weight: 500;
   white-space: nowrap;
@@ -1997,7 +1997,7 @@
 .admin-service-order {
   margin-left: auto;
   font-size: 9.5px;
-  color: #5f7394;
+  color: var(--adm-faint);
   font-variant-numeric: tabular-nums;
 }
 
@@ -2033,7 +2033,7 @@
   justify-content: flex-end;
 }
 
-/* ── Skills ──────────────────────────────────────────────────────────────── */
+/* â”€â”€ Skills â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-skill-groups {
   display: flex;
@@ -2064,7 +2064,7 @@
 
 .admin-skill-group > header span:last-child {
   font-size: 9.5px;
-  color: #5f7394;
+  color: var(--adm-faint);
 }
 
 .admin-group-dot {
@@ -2108,17 +2108,17 @@
 
 .admin-skill-copy span {
   font-size: 9.5px;
-  color: #6f86a8;
+  color: var(--adm-faint);
   font-variant-numeric: tabular-nums;
 }
 
 .admin-skill-order {
   font-size: 9.5px;
-  color: #5f7394;
+  color: var(--adm-faint);
   text-align: right;
 }
 
-/* ── Messages ────────────────────────────────────────────────────────────── */
+/* â”€â”€ Messages â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-filter-chips {
   display: inline-flex;
@@ -2146,20 +2146,20 @@
 
 .admin-filter-chips button span {
   font-size: 9px;
-  color: #5f7394;
+  color: var(--adm-faint);
 }
 
 .admin-filter-chips button:hover {
-  color: #dbeafe;
+  color: var(--adm-text);
 }
 
 .admin-filter-chips button.is-active {
-  background: rgba(37, 99, 235, 0.2);
-  color: #dbeafe;
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--adm-text);
 }
 
 .admin-filter-chips button.is-active span {
-  color: #93c5fd;
+  color: var(--adm-blue);
 }
 
 .admin-message-list {
@@ -2170,7 +2170,7 @@
 .admin-message-row {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid rgba(148, 180, 230, 0.07);
+  border-bottom: 1px solid var(--adm-border);
   box-shadow: inset 3px 0 0 transparent;
   transition: background 0.15s ease;
 }
@@ -2180,7 +2180,7 @@
 }
 
 .admin-message-row:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .admin-message-row.is-unread {
@@ -2216,19 +2216,19 @@
 .admin-message-top strong {
   font-size: 12px;
   font-weight: 600;
-  color: #e4eeff;
+  color: var(--adm-text);
 }
 
 .admin-message-email {
   font-size: 9.5px;
-  color: #6f86a8;
+  color: var(--adm-faint);
 }
 
 .admin-unread-pill {
   padding: 1px 6px;
   border-radius: 999px;
   background: rgba(59, 130, 246, 0.2);
-  color: #93c5fd;
+  color: var(--adm-blue);
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2240,7 +2240,7 @@
   margin-top: 2px;
   font-size: 11px;
   font-weight: 500;
-  color: #a9c5ec;
+  color: var(--adm-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2261,7 +2261,7 @@
   flex: none;
   padding-top: 2px;
   font-size: 9.5px;
-  color: #5f7394;
+  color: var(--adm-faint);
   white-space: nowrap;
 }
 
@@ -2277,7 +2277,7 @@
   align-items: center;
   gap: 12px;
   padding-bottom: 15px;
-  border-bottom: 1px solid rgba(148, 180, 230, 0.1);
+  border-bottom: 1px solid var(--adm-border);
 }
 
 .admin-message-detail-head .admin-avatar {
@@ -2305,7 +2305,7 @@
 
 .admin-message-detail-head > span:last-child {
   font-size: 10px;
-  color: #5f7394;
+  color: var(--adm-faint);
   white-space: nowrap;
 }
 
@@ -2315,9 +2315,9 @@
   gap: 10px;
   margin: 15px 0;
   padding: 11px 13px;
-  border: 1px solid rgba(148, 180, 230, 0.1);
+  border: 1px solid var(--adm-border);
   border-radius: 9px;
-  background: rgba(2, 10, 25, 0.35);
+  background: var(--adm-panel-solid);
 }
 
 .admin-message-detail-subject > span {
@@ -2325,7 +2325,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #5f7394;
+  color: var(--adm-faint);
   white-space: nowrap;
 }
 
@@ -2339,12 +2339,12 @@
   padding: 2px 2px 6px;
   font-size: 12.5px;
   line-height: 1.8;
-  color: #b9cbe7;
+  color: var(--adm-muted);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-/* ── Settings ────────────────────────────────────────────────────────────── */
+/* â”€â”€ Settings â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-settings-layout {
   display: grid;
@@ -2407,18 +2407,18 @@
 .admin-preview-note {
   margin-top: 15px;
   padding-top: 13px;
-  border-top: 1px solid rgba(148, 180, 230, 0.1);
+  border-top: 1px solid var(--adm-border);
   font-size: 9.5px;
   line-height: 1.65;
   color: var(--adm-faint);
   text-align: center;
 }
 
-/* ── Forms extras ────────────────────────────────────────────────────────── */
+/* â”€â”€ Forms extras â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-image-preview {
   position: relative;
-  border: 1px solid rgba(148, 180, 230, 0.16);
+  border: 1px solid var(--adm-border);
   border-radius: 10px;
   overflow: hidden;
   background: #030d20;
@@ -2453,7 +2453,7 @@
   padding: 13px;
   border: 1px dashed rgba(96, 165, 250, 0.26);
   border-radius: 11px;
-  background: rgba(37, 99, 235, 0.045);
+  background: rgba(59, 130, 246, 0.05);
 }
 
 .admin-service-preview-icon {
@@ -2465,7 +2465,7 @@
   justify-content: center;
   border: 1px solid rgba(96, 165, 250, 0.2);
   border-radius: 10px;
-  background: rgba(37, 99, 235, 0.1);
+  background: rgba(59, 130, 246, 0.1);
   color: #7fb2ff;
 }
 
@@ -2499,7 +2499,7 @@
   display: block;
   margin-top: 2px;
   font-size: 9.5px;
-  color: #6f86a8;
+  color: var(--adm-faint);
 }
 
 .admin-range-row {
@@ -2545,7 +2545,7 @@
   color: #7fb2ff;
 }
 
-/* ── Modal & toast ───────────────────────────────────────────────────────── */
+/* â”€â”€ Modal & toast â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .admin-modal-backdrop {
   position: fixed;
@@ -2564,7 +2564,7 @@
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(96, 165, 250, 0.28);
+  border: 1px solid var(--adm-border);
   border-radius: 18px;
   background: linear-gradient(180deg, #081a36, #040f23);
   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.65);
@@ -2582,7 +2582,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 19px 21px;
-  border-bottom: 1px solid rgba(148, 180, 230, 0.1);
+  border-bottom: 1px solid var(--adm-border);
 }
 
 .admin-modal-heading {
@@ -2602,7 +2602,7 @@
   border: 1px solid rgba(96, 165, 250, 0.24);
   border-radius: 10px;
   background: rgba(37, 99, 235, 0.12);
-  color: #93c5fd;
+  color: var(--adm-blue);
 }
 
 .admin-modal-heading h2 {
@@ -2630,7 +2630,7 @@
   justify-content: flex-end;
   gap: 9px;
   padding: 14px 21px;
-  border-top: 1px solid rgba(148, 180, 230, 0.1);
+  border-top: 1px solid var(--adm-border);
   background: rgba(1, 6, 16, 0.28);
 }
 
@@ -2677,7 +2677,7 @@
   background: var(--adm-mint);
 }
 
-/* ── Responsive ──────────────────────────────────────────────────────────── */
+/* â”€â”€ Responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 @media (max-width: 1280px) {
   .admin-stats {
@@ -2791,7 +2791,7 @@
     gap: 18px;
     padding: 24px;
     border-right: 0;
-    border-bottom: 1px solid rgba(96, 165, 250, 0.16);
+    border-bottom: 1px solid var(--adm-border);
   }
 
   .admin-login-copy h1 {
@@ -3055,3 +3055,4 @@
     transition-duration: 0.01ms !important;
   }
 }
+

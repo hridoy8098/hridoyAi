@@ -84,9 +84,17 @@ const RESOURCE_BY_TYPE = {
 };
 
 async function adminRequest(url, options = {}) {
+  const csrfToken = document.cookie
+    .split("; ")
+    .find((c) => c.startsWith("hridoy_admin_csrf="))
+    ?.split("=")[1];
+
   const response = await fetch(url, {
     cache: "no-store",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(csrfToken ? { "x-csrf-token": csrfToken } : {}),
+    },
     ...options,
   });
 
@@ -302,7 +310,7 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
 
   const logout = async () => {
     try {
-      await fetch("/api/admin/logout", { method: "POST" });
+      await adminRequest("/api/admin/logout", { method: "POST" });
     } catch {
       // ignore — still navigate away
     }

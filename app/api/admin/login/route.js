@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { dbQuery } from "@/lib/db";
-import { createSessionToken, SESSION_COOKIE, sessionCookieOptions } from "@/lib/auth";
+import { createSessionToken, createCsrfToken, SESSION_COOKIE, CSRF_COOKIE, sessionCookieOptions, csrfCookieOptions } from "@/lib/auth";
 
 export async function POST(request) {
   let body;
@@ -31,8 +31,10 @@ export async function POST(request) {
     }
 
     const token = createSessionToken(user);
+    const csrfToken = createCsrfToken();
     const store = await cookies();
     store.set(SESSION_COOKIE, token, sessionCookieOptions());
+    store.set(CSRF_COOKIE, csrfToken, csrfCookieOptions());
 
     return Response.json({
       ok: true,
