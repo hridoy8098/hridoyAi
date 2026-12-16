@@ -21,27 +21,27 @@ import {
   buildReply,
   getFormattedTime,
   RESUME_TEXT,
-  PROFILE,
   TECH_SKILLS,
   NOTIFICATIONS,
 } from "@/lib/data";
+import { useContent } from "@/components/ContentContext";
 import { Bell, Menu, Search } from "lucide-react";
 
 const AUDIO_DURATION = 28;
 const STAGE_WIDTH = 1536;
 const STAGE_HEIGHT = 1024;
 
-function messageToPlainText(message) {
+function messageToPlainText(message, profile) {
   if (!message) return "";
   let text = message.text || "";
   if (message.widget === "portfolio") {
-    text += `\n\n${PROFILE.name} — ${PROFILE.title}\nI build modern web applications, AI solutions and digital products.\nSkills: ${TECH_SKILLS.map((s) => s.name).join(", ")}`;
+    text += `\n\n${profile.name} — ${profile.title}\nI build modern web applications, AI solutions and digital products.\nSkills: ${TECH_SKILLS.map((s) => s.name).join(", ")}`;
   }
   if (message.widget === "resume") {
     text += `\n\n${RESUME_TEXT}`;
   }
   if (message.widget === "contact") {
-    text += `\n\nEmail: ${PROFILE.email}\nLocation: ${PROFILE.location}`;
+    text += `\n\nEmail: ${profile.email}\nLocation: ${profile.location}`;
   }
   return text;
 }
@@ -68,6 +68,7 @@ async function copyTextToClipboard(text) {
 }
 
 export default function Dashboard() {
+  const { profile } = useContent();
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
@@ -325,10 +326,10 @@ export default function Dashboard() {
 
   const handleCopy = useCallback(
     async (message) => {
-      const ok = await copyTextToClipboard(messageToPlainText(message));
+      const ok = await copyTextToClipboard(messageToPlainText(message, profile));
       showToast(ok ? "Response copied to clipboard" : "Couldn't access the clipboard", ok ? "success" : "info");
     },
-    [showToast]
+    [showToast, profile]
   );
 
   const handleFeedback = useCallback(
@@ -482,7 +483,7 @@ export default function Dashboard() {
         showToast("Nothing to copy yet", "info");
         return;
       }
-      const ok = await copyTextToClipboard(messageToPlainText(lastAi));
+      const ok = await copyTextToClipboard(messageToPlainText(lastAi, profile));
       showToast(ok ? "Last response copied" : "Couldn't access the clipboard", ok ? "success" : "info");
       setMoreOpen(false);
     } else if (action === "resume") {

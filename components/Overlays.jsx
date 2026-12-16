@@ -36,13 +36,11 @@ import {
 import {
   SEARCH_INDEX,
   NOTIFICATIONS,
-  PROJECTS,
-  SERVICES,
   ARTICLES,
   TESTIMONIALS,
-  PROFILE,
   NAV_ITEMS,
 } from "@/lib/data";
+import { useContent } from "@/components/ContentContext";
 
 export function Toast({ toast }) {
   if (!toast) return null;
@@ -199,13 +197,39 @@ export function NotificationsPanel({ unreadIds, onMarkAllRead, onClose, onItemCl
 }
 
 function ContactForm({ onSent, compact = false }) {
+  const { profile } = useContent();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
-    onSent?.(form);
-    setForm({ name: "", email: "", message: "" });
+
+    setSending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: "New portfolio inquiry",
+          message: form.message.trim(),
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || "Could not send your message right now.");
+      }
+      onSent?.(form);
+      setForm({ name: "", email: "", message: "" });
+    } catch (submitError) {
+      setError(submitError.message || "Could not send your message right now.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -239,12 +263,13 @@ function ContactForm({ onSent, compact = false }) {
           required
         />
       </label>
+      {error && <p className="contact-form-error contact-form-full">{error}</p>}
       <div className="contact-form-actions contact-form-full">
-        <button type="submit" className="btn-primary">
+        <button type="submit" className="btn-primary" disabled={sending}>
           <Send size={15} />
-          Send message
+          {sending ? "Sending..." : "Send message"}
         </button>
-        <a className="btn-ghost" href={`mailto:${PROFILE.email}`}>
+        <a className="btn-ghost" href={`mailto:${profile.email}`}>
           <Mail size={15} />
           Email directly
         </a>
@@ -254,38 +279,43 @@ function ContactForm({ onSent, compact = false }) {
 }
 
 function ContactDetails() {
+  const { profile } = useContent();
+  const websiteHref = profile.website?.startsWith("http")
+    ? profile.website
+    : `https://${profile.website}`;
+
   return (
     <div className="contact-details">
       <div className="contact-person">
         <span className="contact-avatar-ring">
-          <img src="/assets/avatar.jpg" alt={PROFILE.name} />
+          <img src="/assets/avatar.jpg" alt={profile.name} />
         </span>
         <div>
-          <strong>{PROFILE.name}</strong>
-          <span>{PROFILE.title}</span>
+          <strong>{profile.name}</strong>
+          <span>{profile.title}</span>
           <small>
-            <i className="online-dot" /> Available for new projects
+            <i className="online-dot" /> {profile.availability || "Available for new projects"}
           </small>
         </div>
       </div>
       <div className="contact-info-list">
-        <a href={`mailto:${PROFILE.email}`}>
+        <a href={`mailto:${profile.email}`}>
           <span>
             <Mail size={16} />
           </span>
-          {PROFILE.email}
+          {profile.email}
         </a>
         <div>
           <span>
             <MapPin size={16} />
           </span>
-          {PROFILE.location}
+          {profile.location}
         </div>
-        <a href="https://hridoyhussain.vercel.app/" target="_blank" rel="noreferrer">
+        <a href={websiteHref} target="_blank" rel="noreferrer">
           <span>
             <Globe size={16} />
           </span>
-          {PROFILE.website}
+          {profile.website}
         </a>
       </div>
       <p className="contact-note">
@@ -353,38 +383,15 @@ const SECTION_ICONS = {
   contact: Mail,
 };
 
-const SKILL_GROUPS = [
-  {
-    title: "Frontend",
-    color: "#22d3ee",
-    items: [
-      { name: "React", value: 85 },
-      { name: "Next.js", value: 80 },
-      { name: "Vue.js", value: 78 },
-    ],
-  },
-  {
-    title: "Backend",
-    color: "#3b82f6",
-    items: [
-      { name: "Laravel", value: 90 },
-      { name: "PHP", value: 86 },
-      { name: "FastAPI", value: 76 },
-      { name: "Java", value: 72 },
-    ],
-  },
-  {
-    title: "AI & Data",
-    color: "#a78bfa",
-    items: [
-      { name: "Python", value: 75 },
-      { name: "LLM Apps", value: 82 },
-      { name: "RAG Pipelines", value: 78 },
-    ],
-  },
-];
-
 const SERVICE_ICONS = [Code2, BrainCircuit, Bot, Network, LayoutDashboard, BriefcaseBusiness];
+const SERVICE_ICONS_BY_KEY = {
+  code: Code2,
+  brain: BrainCircuit,
+  bot: Bot,
+  network: Network,
+  dashboard: LayoutDashboard,
+  briefcase: BriefcaseBusiness,
+};
 
 function ProjectCard({ project }) {
   const Tag = project.href ? "a" : "article";
@@ -447,6 +454,9 @@ function SectionContent({
   const [voiceReplies, setVoiceReplies] = useState(true);
   const [autoPlay, setAutoPlay] = useState(false);
   const [emailDigest, setEmailDigest] = useState(true);
+  const { projects, services, skillGroups, profile } = useContent();
+  const featured = projects.filter((project) => project.featured);
+  const featuredProjects = (featured.length ? featured : projects).slice(0, 4);
 
   if (section === "portfolio") {
     return (
@@ -507,7 +517,7 @@ function SectionContent({
 
         <div className="stat-strip">
           <div>
-            <strong>4</strong>
+            <strong>{projects.length}</strong>
             <span>Featured projects</span>
           </div>
           <div>
@@ -527,12 +537,12 @@ function SectionContent({
         <div className="sheet-title-row">
           <h4 className="sheet-subtitle">Featured work</h4>
           <button type="button" className="sheet-more" onClick={() => onNavigateSection("projects")}>
-            All 4 projects
+            All {projects.length} projects
             <ArrowRight size={13} />
           </button>
         </div>
         <div className="project-grid two">
-          {PROJECTS.map((project) => (
+          {featuredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
@@ -565,7 +575,7 @@ function SectionContent({
           </button>
         </div>
         <div className="project-grid">
-          {PROJECTS.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
@@ -584,7 +594,7 @@ function SectionContent({
           </button>
         </div>
         <div className="skill-groups">
-          {SKILL_GROUPS.map((group) => (
+          {skillGroups.map((group) => (
             <div className="skill-group" key={group.title}>
               <div className="skill-group-head">
                 <span className="skill-group-dot" style={{ background: group.color }} />
@@ -626,17 +636,17 @@ function SectionContent({
       <div className="sheet-content resume-sheet">
         <div className="resume-top">
           <div>
-            <h3>{PROFILE.name}</h3>
-            <p>{PROFILE.title}</p>
+            <h3>{profile.name}</h3>
+            <p>{profile.title}</p>
             <div className="resume-meta">
               <span>
-                <MapPin size={13} /> {PROFILE.location}
+                <MapPin size={13} /> {profile.location}
               </span>
               <span>
-                <Mail size={13} /> {PROFILE.email}
+                <Mail size={13} /> {profile.email}
               </span>
               <span>
-                <Globe size={13} /> {PROFILE.website}
+                <Globe size={13} /> {profile.website}
               </span>
             </div>
           </div>
@@ -716,8 +726,9 @@ function SectionContent({
           <p>From full-stack products to production AI/ML — here is how Hridoy can help your team.</p>
         </div>
         <div className="service-grid">
-          {SERVICES.map((service, index) => {
-            const Icon = SERVICE_ICONS[index];
+          {services.map((service, index) => {
+            const Icon =
+              SERVICE_ICONS_BY_KEY[service.icon] || SERVICE_ICONS[index % SERVICE_ICONS.length];
             return (
               <article className="service-card" key={service.title}>
                 <span className="service-icon">

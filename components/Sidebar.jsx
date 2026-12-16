@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaYoutube, FaGlobe } from "react-icons/fa";
 import BrandLogo from "@/components/BrandLogo";
-import { NAV_ITEMS, QUICK_LINKS, PROFILE } from "@/lib/data";
+import { useContent } from "@/components/ContentContext";
+import { NAV_ITEMS, QUICK_LINKS } from "@/lib/data";
 
 const NAV_ICONS = {
   dashboard: House,
@@ -66,6 +67,19 @@ export default function Sidebar({
   onCloseMobile,
   onProfileClick,
 }) {
+  const { profile } = useContent();
+  const websiteHref = profile.website?.startsWith("http")
+    ? profile.website
+    : `https://${profile.website}`;
+  const quickLinks = QUICK_LINKS.map((link) => {
+    if (link.id === "github") return { ...link, href: profile.social?.github || link.href };
+    if (link.id === "linkedin") return { ...link, href: profile.social?.linkedin || link.href };
+    if (link.id === "youtube") return { ...link, href: profile.social?.youtube || link.href };
+    if (link.id === "website") return { ...link, href: websiteHref || link.href };
+    return link;
+  });
+  const shortRole = profile.title?.split("&")[0]?.trim() || "Full-Stack Developer";
+
   return (
     <aside className={`sidebar ${mobileOpen ? "drawer-open" : ""}`} aria-label="Main navigation">
       <div className="brand">
@@ -113,7 +127,7 @@ export default function Sidebar({
       <div className="quick-links">
         <div className="quick-title">Quick Links</div>
         <div className="quick-list">
-          {QUICK_LINKS.map((link) => (
+          {quickLinks.map((link) => (
             <a
               key={link.id}
               className="quick-link"
@@ -130,11 +144,11 @@ export default function Sidebar({
 
       <button type="button" className="profile-card" onClick={onProfileClick}>
         <span className="profile-avatar-wrap">
-          <img src="/assets/avatar.jpg" alt={PROFILE.name} className="profile-avatar" />
+          <img src="/assets/avatar.jpg" alt={profile.name} className="profile-avatar" />
         </span>
         <span className="profile-copy">
-          <span className="profile-name">{PROFILE.name}</span>
-          <span className="profile-role">Full-Stack Developer</span>
+          <span className="profile-name">{profile.name}</span>
+          <span className="profile-role">{shortRole}</span>
         </span>
         <span className="profile-online" aria-label="Online" />
       </button>

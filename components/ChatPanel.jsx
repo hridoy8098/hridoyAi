@@ -19,7 +19,8 @@ import {
   FileText,
 } from "lucide-react";
 import TechIcon from "@/components/TechIcon";
-import { TECH_SKILLS, PROFILE } from "@/lib/data";
+import { useContent } from "@/components/ContentContext";
+import { TECH_SKILLS } from "@/lib/data";
 
 function makeWaveform() {
   const heights = [];
@@ -80,6 +81,7 @@ function AudioPlayer({ messageId, playing, elapsed, duration, onToggle }) {
 }
 
 function PortfolioWidget({ text, onViewPortfolio }) {
+  const { profile } = useContent();
   return (
     <>
       <p className="ai-text">{text}</p>
@@ -92,8 +94,8 @@ function PortfolioWidget({ text, onViewPortfolio }) {
           />
         </div>
         <div className="portfolio-info">
-          <h3>{PROFILE.name}</h3>
-          <div className="portfolio-role">{PROFILE.title}</div>
+          <h3>{profile.name}</h3>
+          <div className="portfolio-role">{profile.title}</div>
           <p className="portfolio-bio">
             I build modern web applications,
             <br />
@@ -146,6 +148,7 @@ function SkillsWidget({ text }) {
 }
 
 function ResumeWidget({ text, onDownloadResume }) {
+  const { profile } = useContent();
   return (
     <>
       <p className="ai-text">{text}</p>
@@ -154,8 +157,8 @@ function ResumeWidget({ text, onDownloadResume }) {
           <FileText size={21} />
         </span>
         <div className="mini-card-copy">
-          <strong>{PROFILE.name} — Resume</strong>
-          <span>Full-Stack Developer &amp; AI Engineer · 3+ years experience</span>
+          <strong>{profile.name} — Resume</strong>
+          <span>{profile.title}</span>
         </div>
         <button type="button" className="mini-card-btn" onClick={onDownloadResume}>
           <Download size={14} />
@@ -167,6 +170,7 @@ function ResumeWidget({ text, onDownloadResume }) {
 }
 
 function ContactWidget({ text, onContact }) {
+  const { profile } = useContent();
   return (
     <>
       <p className="ai-text">{text}</p>
@@ -175,9 +179,9 @@ function ContactWidget({ text, onContact }) {
           <Mail size={20} />
         </span>
         <div className="mini-card-copy">
-          <strong>{PROFILE.email}</strong>
+          <strong>{profile.email}</strong>
           <span>
-            <MapPin size={12} /> {PROFILE.location} · Available for projects
+            <MapPin size={12} /> {profile.location} · {profile.availability}
           </span>
         </div>
         <button type="button" className="mini-card-btn" onClick={onContact}>
