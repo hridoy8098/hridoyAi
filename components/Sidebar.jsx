@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   House,
   BriefcaseBusiness,
@@ -29,6 +31,19 @@ const NAV_ICONS = {
   testimonials: MessagesSquare,
   settings: Settings,
   contact: Mail,
+};
+
+const NAV_HREFS = {
+  dashboard: "/",
+  portfolio: "/portfolio",
+  projects: "/projects",
+  skills: "/skills",
+  resume: "/resume",
+  services: "/services",
+  blog: "/blog",
+  testimonials: "/testimonials",
+  settings: "/settings",
+  contact: "/contact",
 };
 
 function QuickLinkIcon({ id }) {
@@ -67,6 +82,7 @@ export default function Sidebar({
   onCloseMobile,
   onProfileClick,
 }) {
+  const pathname = usePathname();
   const { profile } = useContent();
   const websiteHref = profile.website?.startsWith("http")
     ? profile.website
@@ -79,6 +95,11 @@ export default function Sidebar({
     return link;
   });
   const shortRole = profile.title?.split("&")[0]?.trim() || "Full-Stack Developer";
+
+  const isActive = (id) => {
+    if (id === "dashboard") return pathname === "/";
+    return pathname === NAV_HREFS[id];
+  };
 
   return (
     <aside className={`sidebar ${mobileOpen ? "drawer-open" : ""}`} aria-label="Main navigation">
@@ -101,23 +122,27 @@ export default function Sidebar({
       <nav className="nav-list">
         {NAV_ITEMS.map((item) => {
           const Icon = NAV_ICONS[item.id];
-          const isActive = activeSection === item.id;
+          const itemActive = isActive(item.id);
+          const href = NAV_HREFS[item.id];
           return (
-            <button
+            <Link
               key={item.id}
-              type="button"
-              className={`nav-item ${isActive ? "active" : ""}`}
-              onClick={() => onNavigate(item.id)}
-              aria-current={isActive ? "page" : undefined}
+              href={href}
+              className={`nav-item ${itemActive ? "active" : ""}`}
+              aria-current={itemActive ? "page" : undefined}
+              onClick={() => {
+                if (mobileOpen) onCloseMobile();
+                if (onNavigate) onNavigate(item.id);
+              }}
             >
               <Icon
                 size={28}
-                strokeWidth={isActive ? 2.1 : 1.8}
-                fill={isActive && item.id === "dashboard" ? "currentColor" : "none"}
+                strokeWidth={itemActive ? 2.1 : 1.8}
+                fill={itemActive && item.id === "dashboard" ? "currentColor" : "none"}
                 className="nav-icon"
               />
               <span>{item.label}</span>
-            </button>
+            </Link>
           );
         })}
       </nav>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -24,7 +25,6 @@ const STAT_ACCENTS = ["blue", "violet", "cyan", "amber"];
 export default function AdminOverview({
   data,
   user,
-  onNavigate,
   onCreate,
   onOpenMessage,
 }) {
@@ -113,10 +113,10 @@ export default function AdminOverview({
               <h2>Latest inquiries</h2>
               <p>New messages from the portfolio contact form.</p>
             </div>
-            <button type="button" className="admin-text-btn" onClick={() => onNavigate("messages")}>
+            <Link href="/admin/messages" className="admin-text-btn">
               Open inbox
               <ArrowRight size={14} />
-            </button>
+            </Link>
           </header>
 
           {recentMessages.length ? (
@@ -187,7 +187,7 @@ export default function AdminOverview({
               </span>
               <Plus size={15} />
             </button>
-            <button type="button" onClick={() => onNavigate("settings")}>
+            <Link href="/admin/settings">
               <span className="admin-quick-icon accent-amber">
                 <Settings2 size={17} />
               </span>
@@ -196,7 +196,7 @@ export default function AdminOverview({
                 <small>Bio, links and availability</small>
               </span>
               <ArrowUpRight size={15} />
-            </button>
+            </Link>
           </div>
         </section>
 
@@ -206,10 +206,10 @@ export default function AdminOverview({
               <h2>Project pipeline</h2>
               <p>Live status of every case study on the portfolio.</p>
             </div>
-            <button type="button" className="admin-text-btn" onClick={() => onNavigate("projects")}>
+            <Link href="/admin/projects" className="admin-text-btn">
               Manage projects
               <ArrowRight size={14} />
-            </button>
+            </Link>
           </header>
 
           <div className="admin-pipeline">
@@ -279,10 +279,10 @@ export default function AdminOverview({
                 <CalendarDays size={13} /> {settings.availability || "Available for freelance work"}
               </span>
             </div>
-            <button type="button" className="admin-btn admin-btn-ghost admin-btn-block" onClick={() => onNavigate("settings")}>
+            <Link href="/admin/settings" className="admin-btn admin-btn-ghost admin-btn-block">
               <Pencil size={15} />
               Edit profile
-            </button>
+            </Link>
           </div>
         </section>
       </div>

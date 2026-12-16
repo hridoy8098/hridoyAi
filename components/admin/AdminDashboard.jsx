@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -41,6 +42,7 @@ const NAV_ITEMS = [
     title: "Overview",
     subtitle: "A snapshot of your portfolio content and inquiries.",
     Icon: LayoutDashboard,
+    href: "/admin/overview",
   },
   {
     id: "projects",
@@ -48,6 +50,7 @@ const NAV_ITEMS = [
     title: "Projects",
     subtitle: "Case studies shown in the portfolio and projects panels.",
     Icon: FolderKanban,
+    href: "/admin/projects",
   },
   {
     id: "services",
@@ -55,6 +58,7 @@ const NAV_ITEMS = [
     title: "Services",
     subtitle: "The offers visitors see in the services panel.",
     Icon: Boxes,
+    href: "/admin/services",
   },
   {
     id: "skills",
@@ -62,6 +66,7 @@ const NAV_ITEMS = [
     title: "Skills",
     subtitle: "Proficiency bars grouped by discipline.",
     Icon: Gauge,
+    href: "/admin/skills",
   },
   {
     id: "messages",
@@ -69,6 +74,7 @@ const NAV_ITEMS = [
     title: "Messages",
     subtitle: "Inquiries sent through the portfolio contact form.",
     Icon: MessageSquare,
+    href: "/admin/messages",
   },
   {
     id: "settings",
@@ -76,6 +82,7 @@ const NAV_ITEMS = [
     title: "Profile settings",
     subtitle: "Identity, bio, website and social links.",
     Icon: Settings,
+    href: "/admin/settings",
   },
 ];
 
@@ -113,9 +120,10 @@ async function adminRequest(url, options = {}) {
   return data;
 }
 
-export default function AdminDashboard({ initialData, user, dbError = "" }) {
+export default function AdminDashboard({ initialData, user, dbError = "", defaultTab = "overview" }) {
+  const pathname = usePathname();
+  const currentTab = pathname.split("/admin/")[1] || defaultTab;
   const [data, setData] = useState(initialData);
-  const [tab, setTab] = useState("overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [skillGroup, setSkillGroup] = useState("all");
@@ -138,7 +146,7 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
   const [avatarUploading, setAvatarUploading] = useState(false);
   const toastTimer = useRef(null);
 
-  const active = NAV_ITEMS.find((item) => item.id === tab) || NAV_ITEMS[0];
+  const active = NAV_ITEMS.find((item) => item.id === currentTab) || NAV_ITEMS[0];
   const unread = data.messages.filter((message) => !message.is_read).length;
 
   const showToast = useCallback((type, text) => {
@@ -166,17 +174,8 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
   }, [showToast]);
 
   useEffect(() => {
-    if (tab === "messages") refresh();
-  }, [tab, refresh]);
-
-  const navigate = (id) => {
-    setTab(id);
-    setSidebarOpen(false);
-    setQuery("");
-    setSkillGroup("all");
-    setMessageFilter("all");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+    if (currentTab === "messages") refresh();
+  }, [currentTab, refresh]);
 
   const openCreate = (type) => {
     setModal({ type, item: null });
@@ -489,20 +488,21 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
           {NAV_ITEMS.map((item) => {
             const Icon = item.Icon;
             const badge = badgeFor(item.id);
+            const isActive = currentTab === item.id;
             return (
-              <button
-                type="button"
+              <Link
                 key={item.id}
-                className={`admin-nav-item ${tab === item.id ? "is-active" : ""}`}
-                onClick={() => navigate(item.id)}
-                aria-current={tab === item.id ? "page" : undefined}
+                href={item.href}
+                className={`admin-nav-item ${isActive ? "is-active" : ""}`}
+                aria-current={isActive ? "page" : undefined}
+                onClick={() => setSidebarOpen(false)}
               >
                 <span className="admin-nav-icon">
                   <Icon size={18} />
                 </span>
                 <span>{item.label}</span>
                 {badge ? <span className="admin-nav-badge">{badge}</span> : <ChevronRight size={15} className="admin-nav-chevron" />}
-              </button>
+              </Link>
             );
           })}
         </nav>
@@ -623,18 +623,15 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
                     <User size={15} />
                     <span>Edit Profile</span>
                   </button>
-                  <button
-                    type="button"
+                  <Link
+                    href="/admin/settings"
                     className="admin-dropdown-item"
                     role="menuitem"
-                    onClick={() => {
-                      navigate("settings");
-                      setProfileDropdownOpen(false);
-                    }}
+                    onClick={() => setProfileDropdownOpen(false)}
                   >
                     <Settings size={15} />
                     <span>Settings</span>
-                  </button>
+                  </Link>
                   <div className="admin-dropdown-divider" />
                   <button
                     type="button"
@@ -669,17 +666,17 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
             </div>
           )}
 
-          {tab === "overview" && (
+          {currentTab === "overview" && (
             <AdminOverview
               data={data}
               user={user}
-              onNavigate={navigate}
+              onNavigate={(href) => window.location.href = href}
               onCreate={openCreate}
               onOpenMessage={openMessage}
             />
           )}
 
-          {tab === "projects" && (
+          {currentTab === "projects" && (
             <AdminProjects
               projects={data.projects}
               query={query}
@@ -691,7 +688,7 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
             />
           )}
 
-          {tab === "services" && (
+          {currentTab === "services" && (
             <AdminServices
               services={data.services}
               query={query}
@@ -703,7 +700,7 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
             />
           )}
 
-          {tab === "skills" && (
+          {currentTab === "skills" && (
             <AdminSkills
               skills={data.skills}
               query={query}
@@ -717,7 +714,7 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
             />
           )}
 
-          {tab === "messages" && (
+          {currentTab === "messages" && (
             <AdminMessages
               messages={data.messages}
               query={query}
@@ -731,7 +728,7 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
             />
           )}
 
-          {tab === "settings" && (
+          {currentTab === "settings" && (
             <AdminSettings settings={data.settings} onSave={saveSettings} saving={saving} />
           )}
         </main>
