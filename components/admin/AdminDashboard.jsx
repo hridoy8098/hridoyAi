@@ -6,6 +6,8 @@ import {
   AlertTriangle,
   ArrowUpRight,
   Boxes,
+  Camera,
+  ChevronDown,
   ChevronRight,
   ExternalLink,
   FolderKanban,
@@ -19,6 +21,7 @@ import {
   Settings,
   Sparkles,
   Trash2,
+  User,
   X,
 } from "lucide-react";
 import AdminOverview from "./AdminOverview";
@@ -122,6 +125,17 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState(null);
   const [dbWarning, setDbWarning] = useState(dbError);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [profileForm, setProfileForm] = useState({
+    name: "",
+    email: "",
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+  });
+  const [profileSaving, setProfileSaving] = useState(false);
+  const [avatarUploading, setAvatarUploading] = useState(false);
   const toastTimer = useRef(null);
 
   const active = NAV_ITEMS.find((item) => item.id === tab) || NAV_ITEMS[0];
@@ -317,6 +331,130 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
     window.location.assign("/admin/login");
   };
 
+  const fetchProfile = useCallback(async () => {
+    try {
+      const json = await adminRequest("/api/admin/profile");
+      setProfileForm((prev) => ({ ...prev, name: json.user.name, email: json.user.email }));
+      // Update user in parent state via data refresh
+      await refresh();
+    } catch (error) {
+      showToast("error", error.message);
+    }
+  }, [adminRequest, refresh, showToast]);
+
+  const handleProfileSubmit = async (event) => {
+    event.preventDefault();
+    if (profileSaving) return;
+
+    const { name, email, currentPassword, newPassword, confirmPassword } = profileForm;
+    if (!name.trim() || !email.trim()) {
+      showToast("error", "Name and email are required.");
+      return;
+    }
+    if (newPassword && newPassword.length < 8) {
+      showToast("error", "New password must be at least 8 characters.");
+      return;
+    }
+    if (newPassword && newPassword !== confirmPassword) {
+      showToast("error", "New passwords do not match.");
+      return;
+    }
+    if (newPassword && !currentPassword) {
+      showToast("error", "Current password is required to change password.");
+      return;
+    }
+
+    setProfileSaving(true);
+    try {
+      await adminRequest("/api/admin/profile", {
+        method: "PUT",
+        body: JSON.stringify(profileForm),
+      });
+      await refresh();
+      setProfileForm({ name: "", email: "", currentPassword: "", newPassword: "", confirmPassword: "" });
+      setProfileModalOpen(false);
+      showToast("success", "Profile updated.");
+    } catch (error) {
+      showToast("error", error.message);
+    } finally {
+      setProfileSaving(false);
+    }
+  };
+
+  const handleAvatarUpload = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+    if (!allowedTypes.includes(file.type)) {
+      showToast("error", "Invalid file type. Use JPEG, PNG, WebP, or GIF.");
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      showToast("error", "File too large. Maximum 2MB.");
+      return;
+    }
+
+    setAvatarUploading(true);
+    const formData = new FormData();
+    formData.append("avatar", file);
+
+    try {
+      const csrfToken = document.cookie
+        .split("; ")
+        .find((c) => c.startsWith("hridoy_admin_csrf="))
+        ?.split("=")[1];
+
+      const response = await fetch("/api/admin/profile/avatar", {
+        method: "POST",
+        headers: {
+          ...(csrfToken ? { "x-csrf-token": csrfToken } : {}),
+        },
+        body: formData,
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Upload failed");
+
+      await refresh();
+      showToast("success", "Avatar updated.");
+    } catch (error) {
+      showToast("error", error.message);
+    } finally {
+      setAvatarUploading(false);
+      event.target.value = "";
+    }
+  };
+
+  const handleAvatarRemove = async () => {
+    if (!confirm("Remove your profile picture?")) return;
+
+    setAvatarUploading(true);
+    try {
+      const csrfToken = document.cookie
+        .split("; ")
+        .find((c) => c.startsWith("hridoy_admin_csrf="))
+        ?.split("=")[1];
+
+      const response = await fetch("/api/admin/profile/avatar", {
+        method: "DELETE",
+        headers: {
+          ...(csrfToken ? { "x-csrf-token": csrfToken } : {}),
+        },
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Delete failed");
+
+      await refresh();
+      showToast("success", "Avatar removed.");
+    } catch (error) {
+      showToast("error", error.message);
+    } finally {
+      setAvatarUploading(false);
+    }
+  };
+
   const badgeFor = (id) => {
     if (id === "projects") return data.projects.length;
     if (id === "services") return data.services.length;
@@ -380,7 +518,11 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
             Sign out
           </button>
           <div className="admin-user-card">
-            <span className="admin-user-avatar">{initials(user?.name)}</span>
+            {user?.avatar ? (
+              <img src={user.avatar} alt="" className="admin-user-avatar-img" />
+            ) : (
+              <span className="admin-user-avatar">{initials(user?.name)}</span>
+            )}
             <span>
               <strong>{user?.name || "Administrator"}</strong>
               <small>{user?.email}</small>
@@ -434,14 +576,79 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
               View site
             </Link>
             <span className="admin-topbar-divider" />
-            <div className="admin-topbar-user">
-              <span className="admin-user-avatar">{initials(user?.name)}</span>
-              <span>
-                <strong>{user?.name}</strong>
-                <small>{user?.email}</small>
-              </span>
+            <div className="admin-topbar-user-wrapper">
+              <button
+                type="button"
+                className="admin-topbar-user"
+                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                aria-expanded={profileDropdownOpen}
+                aria-haspopup="true"
+              >
+                {user?.avatar ? (
+                  <img src={user.avatar} alt="" className="admin-user-avatar-img" />
+                ) : (
+                  <span className="admin-user-avatar">{initials(user?.name)}</span>
+                )}
+                <span className="admin-user-info">
+                  <strong>{user?.name}</strong>
+                  <small>{user?.email}</small>
+                </span>
+                <ChevronDown size={14} className={`admin-dropdown-chevron ${profileDropdownOpen ? "rotated" : ""}`} />
+              </button>
+
+              {profileDropdownOpen && (
+                <div className="admin-profile-dropdown" role="menu">
+                  <div className="admin-dropdown-header">
+                    {user?.avatar ? (
+                      <img src={user.avatar} alt="" className="admin-dropdown-avatar" />
+                    ) : (
+                      <span className="admin-dropdown-avatar-placeholder">{initials(user?.name)}</span>
+                    )}
+                    <div>
+                      <strong>{user?.name}</strong>
+                      <small>{user?.email}</small>
+                    </div>
+                  </div>
+                  <div className="admin-dropdown-divider" />
+                  <button
+                    type="button"
+                    className="admin-dropdown-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setProfileModalOpen(true);
+                      setProfileForm((prev) => ({ ...prev, name: user?.name || "", email: user?.email || "" }));
+                      setProfileDropdownOpen(false);
+                    }}
+                  >
+                    <User size={15} />
+                    <span>Edit Profile</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="admin-dropdown-item"
+                    role="menuitem"
+                    onClick={() => {
+                      navigate("settings");
+                      setProfileDropdownOpen(false);
+                    }}
+                  >
+                    <Settings size={15} />
+                    <span>Settings</span>
+                  </button>
+                  <div className="admin-dropdown-divider" />
+                  <button
+                    type="button"
+                    className="admin-dropdown-item admin-dropdown-danger"
+                    role="menuitem"
+                    onClick={logout}
+                  >
+                    <LogOut size={15} />
+                    <span>Sign out</span>
+                  </button>
+                </div>
+              )}
             </div>
-            <button type="button" className="admin-icon-btn" onClick={logout} title="Sign out">
+            <button type="button" className="admin-icon-btn" onClick={logout} title="Sign out" style={{ display: "none" }}>
               <LogOut size={17} />
             </button>
           </div>
@@ -610,6 +817,135 @@ export default function AdminDashboard({ initialData, user, dbError = "" }) {
             </div>
             <div className="admin-message-body">{selectedMessage.message}</div>
           </div>
+        </AdminModal>
+      )}
+
+      {profileModalOpen && (
+        <AdminModal
+          title="Edit Profile"
+          subtitle="Update your name, email, password, and profile picture"
+          onClose={() => {
+            setProfileModalOpen(false);
+            setProfileForm({ name: "", email: "", currentPassword: "", newPassword: "", confirmPassword: "" });
+          }}
+          icon={<User size={18} />}
+          wide
+          busy={profileSaving || avatarUploading}
+          footer={
+            <>
+              <button type="button" className="admin-btn admin-btn-ghost" onClick={() => setProfileModalOpen(false)}>
+                Cancel
+              </button>
+              <button type="submit" form="admin-profile-form" className="admin-btn admin-btn-primary" disabled={profileSaving}>
+                {profileSaving ? <RefreshCw size={15} className="admin-spin" /> : <><Sparkles size={15} /> Save Changes</>}
+              </button>
+            </>
+          }
+        >
+          <form id="admin-profile-form" onSubmit={handleProfileSubmit} className="admin-profile-form">
+            <div className="admin-profile-avatar-section">
+              <div className="admin-profile-avatar-preview">
+                {user?.avatar ? (
+                  <img src={user.avatar} alt="Profile" />
+                ) : (
+                  <span>{initials(user?.name)}</span>
+                )}
+              </div>
+              <div className="admin-profile-avatar-actions">
+                <label className="admin-btn admin-btn-ghost admin-btn-sm admin-avatar-upload-btn">
+                  <Camera size={14} />
+                  <span>Change</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    onChange={handleAvatarUpload}
+                    disabled={avatarUploading}
+                    style={{ display: "none" }}
+                  />
+                </label>
+                {user?.avatar && (
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn-ghost admin-btn-sm admin-btn-danger"
+                    onClick={handleAvatarRemove}
+                    disabled={avatarUploading}
+                  >
+                    <Trash2 size={14} />
+                    <span>Remove</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="admin-form-grid">
+              <div className="admin-field">
+                <label htmlFor="profile-name">Name</label>
+                <input
+                  type="text"
+                  id="profile-name"
+                  name="name"
+                  value={profileForm.name}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, name: e.target.value }))}
+                  required
+                  autoComplete="name"
+                />
+              </div>
+              <div className="admin-field">
+                <label htmlFor="profile-email">Email</label>
+                <input
+                  type="email"
+                  id="profile-email"
+                  name="email"
+                  value={profileForm.email}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, email: e.target.value }))}
+                  required
+                  autoComplete="email"
+                />
+              </div>
+            </div>
+
+            <div className="admin-profile-divider" />
+
+            <h4 className="admin-profile-section-title">Change Password</h4>
+            <p className="admin-profile-section-hint">Leave blank to keep current password</p>
+
+            <div className="admin-form-grid">
+              <div className="admin-field">
+                <label htmlFor="profile-current-password">Current Password</label>
+                <input
+                  type="password"
+                  id="profile-current-password"
+                  name="currentPassword"
+                  value={profileForm.currentPassword}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, currentPassword: e.target.value }))}
+                  autoComplete="current-password"
+                />
+              </div>
+              <div className="admin-field">
+                <label htmlFor="profile-new-password">New Password</label>
+                <input
+                  type="password"
+                  id="profile-new-password"
+                  name="newPassword"
+                  value={profileForm.newPassword}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, newPassword: e.target.value }))}
+                  autoComplete="new-password"
+                  minLength={8}
+                />
+              </div>
+              <div className="admin-field">
+                <label htmlFor="profile-confirm-password">Confirm New Password</label>
+                <input
+                  type="password"
+                  id="profile-confirm-password"
+                  name="confirmPassword"
+                  value={profileForm.confirmPassword}
+                  onChange={(e) => setProfileForm((prev) => ({ ...prev, confirmPassword: e.target.value }))}
+                  autoComplete="new-password"
+                />
+              </div>
+            </div>
+          </form>
         </AdminModal>
       )}
 
