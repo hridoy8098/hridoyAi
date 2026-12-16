@@ -25,7 +25,7 @@ export default function TopBar({
         aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ""}`}
         onClick={onToggleNotifications}
       >
-        <Bell size={25} strokeWidth={1.9} fill="currentColor" />
+        <Bell size={27} strokeWidth={1.7} fill="currentColor" style={{ transform: "translateY(-2px)" }} />
         {unreadCount > 0 && <span className="notif-badge">{unreadCount}</span>}
       </button>
 
@@ -36,7 +36,7 @@ export default function TopBar({
         title={glowOn ? "Ambient glow: on" : "Ambient glow: off"}
         onClick={onToggleGlow}
       >
-        {glowOn ? <Sun size={23} strokeWidth={2} /> : <Moon size={20} strokeWidth={2} />}
+        {glowOn ? <Sun size={22} strokeWidth={2} /> : <Moon size={19} strokeWidth={2} />}
       </button>
     </div>
   );

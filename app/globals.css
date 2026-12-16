@@ -279,7 +279,7 @@ h4 {
   padding: 15px 8px 0 17px;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 15px;
   flex: none;
 }
 
@@ -293,25 +293,25 @@ h4 {
 }
 
 .brand-copy {
-  padding-top: 1px;
+  padding-top: 2px;
   min-width: 0;
 }
 
 .brand-name {
-  font-size: 26px;
+  font-size: 25.5px;
   font-weight: 700;
   line-height: 34px;
-  letter-spacing: -0.45px;
+  letter-spacing: -0.4px;
   color: #ffffff;
   white-space: nowrap;
 }
 
 .brand-tag {
   margin-top: 5px;
-  font-size: 8.7px;
+  font-size: 8.9px;
   font-weight: 400;
   line-height: 12px;
-  color: #e1e9f7;
+  color: #e4ecfa;
   letter-spacing: 0.08px;
   white-space: nowrap;
 }
@@ -331,13 +331,13 @@ h4 {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 23px;
   height: 50px;
   flex: none;
   padding: 0 13px;
   border-radius: 14px;
   color: #f1f5fe;
-  font-size: 14px;
+  font-size: 13.8px;
   font-weight: 500;
   letter-spacing: 0.04px;
   text-align: left;
@@ -392,7 +392,7 @@ h4 {
 
 .quick-title {
   padding-left: 7px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   font-size: 13px;
   font-weight: 500;
   line-height: 19px;
@@ -408,7 +408,7 @@ h4 {
 .quick-link {
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 15px;
   height: 38px;
   padding: 0 10px 0 14px;
   border-radius: 13px;
@@ -416,7 +416,7 @@ h4 {
   border: 1px solid rgba(26, 88, 190, 0.48);
   box-shadow: inset 0 1px 0 rgba(70, 130, 235, 0.14);
   color: #eff4fe;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 400;
   letter-spacing: 0.03px;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
@@ -426,6 +426,11 @@ h4 {
   border-color: rgba(52, 132, 255, 0.8);
   background: linear-gradient(180deg, rgba(10, 40, 104, 0.9) 0%, rgba(5, 26, 76, 0.94) 100%);
   transform: translateY(-1px);
+}
+
+.quick-link > span:last-child {
+  position: relative;
+  top: 1.5px;
 }
 
 .quick-icon {
@@ -441,22 +446,21 @@ h4 {
 
 .quick-icon-github {
   color: #ffffff;
-  font-size: 27px;
 }
 
 .quick-icon-github svg {
-  width: 27px;
-  height: 27px;
+  width: 24px;
+  height: 24px;
 }
 
 .quick-icon-linkedin {
-  background: #e9eef8;
-  color: #0a66c2;
+  background: #0a66c2;
+  color: #ffffff;
   border-radius: 5px;
   width: 23px;
   height: 23px;
   margin: 0 2.5px;
-  box-shadow: 0 0 8px rgba(210, 225, 255, 0.22);
+  box-shadow: 0 0 8px rgba(30, 130, 240, 0.32);
 }
 
 .quick-icon-youtube {
@@ -477,25 +481,25 @@ h4 {
 
 .quick-icon-globe {
   color: #eaf2ff;
-  width: 25px;
-  height: 25px;
-  margin: 0 1.5px;
+  width: 27px;
+  height: 27px;
+  margin: 0 0.5px;
   background: radial-gradient(circle at 35% 28%, #5db6ff 0%, #1f7dff 52%, #0d55ec 100%);
   border: 1.5px solid #8fd0ff;
   box-shadow: 0 0 10px rgba(40, 140, 255, 0.65), inset 0 0 5px rgba(210, 235, 255, 0.55);
 }
 
 .quick-icon-globe svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 
 .profile-card {
   position: absolute;
   left: 15px;
   right: 1px;
-  bottom: 1px;
-  height: 100px;
+  bottom: -1px;
+  height: 101px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -541,15 +545,15 @@ h4 {
 .profile-copy {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
-  padding-top: 1px;
+  padding-top: 0;
 }
 
 .profile-name {
   font-size: 13.6px;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 17px;
   color: #ffffff;
   white-space: nowrap;
   letter-spacing: -0.1px;
@@ -565,7 +569,7 @@ h4 {
 
 .profile-online {
   position: absolute;
-  right: 20px;
+  right: 19px;
   top: 50%;
   transform: translateY(-50%);
   width: 9px;
@@ -1130,7 +1134,7 @@ h4 {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin: 15px 8px 11px;
+  margin: 15px 2px 11px;
   font-size: 15px;
   font-weight: 600;
   line-height: 21px;
@@ -1150,6 +1154,7 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
+  margin: 0 -8px;
   padding: 0 4px;
 }
 
@@ -1166,7 +1171,7 @@ h4 {
   font-size: 13px;
   font-weight: 400;
   line-height: 1;
-  color: #f0f4fd;
+  color: #e9f0fc;
   white-space: nowrap;
 }
 
@@ -1182,8 +1187,8 @@ h4 {
 }
 
 .tech-next-icon {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1203,15 +1208,15 @@ h4 {
 }
 
 .tech-php-icon {
-  width: 24px;
-  height: 16px;
+  width: 26px;
+  height: 17px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 9px;
-  background: linear-gradient(180deg, #6b8be0 0%, #4668cf 100%);
+  background: linear-gradient(180deg, #7f9def 0%, #4b6fd6 100%);
   color: #ffffff;
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
   font-style: italic;
   letter-spacing: -0.2px;
@@ -1337,8 +1342,8 @@ h4 {
 .audio-player {
   width: 406px;
   height: 47px;
-  margin: 7px 0 0 0;
-  padding: 0 20px 0 13px;
+  margin: 7px 0 0 4px;
+  padding: 0 12px 0 11px;
   display: flex;
   align-items: center;
   border-radius: 24px;
@@ -1379,16 +1384,16 @@ h4 {
   flex: 1;
   min-width: 0;
   height: 28px;
-  margin-left: 12px;
+  margin-left: 13px;
   display: flex;
   align-items: center;
-  gap: 2.1px;
+  gap: 1.8px;
 }
 
 .wave-bar {
   flex: 1 1 0;
-  min-width: 1.6px;
-  max-width: 2.3px;
+  min-width: 2px;
+  max-width: 3px;
   border-radius: 2px;
   background: linear-gradient(180deg, #35c9ff 0%, #0b97ff 55%, #0879ea 100%);
   transition: height 0.14s ease, background 0.2s ease, opacity 0.2s ease;
@@ -1411,10 +1416,10 @@ h4 {
 
 .audio-duration {
   flex: none;
-  min-width: 32px;
-  margin-left: 11px;
+  min-width: 34px;
+  margin-left: 9px;
   text-align: right;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1;
   color: #ffffff;
@@ -1436,12 +1441,12 @@ h4 {
   display: flex;
   align-items: center;
   gap: 5px;
-  margin: 8px 0 0 0;
+  margin: 8px 0 0 4px;
 }
 
 .tool-btn {
   height: 29px;
-  padding: 0 9px;
+  padding: 0 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1450,9 +1455,9 @@ h4 {
   background: linear-gradient(180deg, rgba(17, 39, 84, 0.86) 0%, rgba(10, 26, 62, 0.86) 100%);
   border: 1px solid rgba(62, 100, 174, 0.24);
   color: #e7eefb;
-  font-size: 11.6px;
-  font-weight: 500;
-  letter-spacing: -0.05px;
+  font-size: 11.8px;
+  font-weight: 400;
+  letter-spacing: 0;
   line-height: 1;
   white-space: nowrap;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
@@ -2086,7 +2091,7 @@ h4 {
 
 .rail-title {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 24px;
   letter-spacing: -0.15px;
   color: #ffffff;
@@ -2107,14 +2112,14 @@ h4 {
 .streak-card {
   top: 621px;
   height: 198px;
-  padding: 17px 20px 0 20px;
+  padding: 17px 20px 0 17px;
 }
 
 /* --- learning --- */
 
 .learning-overview {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 15px;
   height: 90px;
   margin-top: 12px;
@@ -2125,7 +2130,8 @@ h4 {
   width: 90px;
   height: 90px;
   flex: none;
-  margin-left: 2px;
+  margin-left: 3px;
+  margin-top: 3px;
 }
 
 .donut {
@@ -2154,13 +2160,13 @@ h4 {
   display: flex;
   flex-direction: column;
   align-self: flex-start;
-  padding-top: 10px;
+  padding-top: 13px;
   min-width: 0;
 }
 
 .learning-summary-label {
-  font-size: 12.8px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 17px;
   color: #e8effc;
   white-space: nowrap;
@@ -2196,17 +2202,19 @@ h4 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
-  font-size: 12.5px;
-  font-weight: 500;
+  margin-bottom: 3px;
+  padding-top: 1px;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 19px;
-  color: #f0f4fd;
+  color: #eef3fd;
 }
 
 .learning-row-head span:last-child {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #d6e2f7;
+  padding-right: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #cfdcf2;
 }
 
 .learning-track {
@@ -2235,7 +2243,7 @@ h4 {
 }
 
 .goals-head .rail-title {
-  font-size: 15.5px;
+  font-size: 14.4px;
   font-weight: 600;
   line-height: 24px;
   letter-spacing: -0.1px;
@@ -2243,6 +2251,8 @@ h4 {
 }
 
 .goals-progress {
+  margin-top: 6px;
+  margin-right: 1px;
   font-size: 11.3px;
   font-weight: 500;
   line-height: 18px;
@@ -2256,13 +2266,13 @@ h4 {
   flex-direction: column;
   gap: 11px;
   margin-top: 17px;
-  padding-left: 3px;
+  padding-left: 4px;
 }
 
 .goal-row {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
   height: 28px;
   text-align: left;
   border-radius: 8px;
@@ -2301,10 +2311,11 @@ h4 {
 }
 
 .goal-label {
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 12.7px;
+  font-weight: 400;
   line-height: 18px;
-  color: #eff4ff;
+  letter-spacing: 0.02px;
+  color: #edf3fe;
   white-space: nowrap;
 }
 
@@ -2321,8 +2332,8 @@ h4 {
 
 .streak-flame {
   position: absolute;
-  left: 74px;
-  top: -10px;
+  left: 76px;
+  top: -5px;
   width: 50px;
   height: 56px;
   display: flex;
@@ -2342,14 +2353,14 @@ h4 {
 
 .streak-flame-svg {
   position: relative;
-  width: 45px;
-  height: 51px;
+  width: 38px;
+  height: 45px;
   filter: drop-shadow(0 0 9px rgba(255, 132, 30, 0.6));
 }
 
 .streak-copy {
   position: absolute;
-  left: 130px;
+  left: 133px;
   top: -2px;
 }
 
@@ -2421,9 +2432,9 @@ h4 {
 }
 
 .streak-day {
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 500;
+  margin-top: 9px;
+  font-size: 13.3px;
+  font-weight: 400;
   line-height: 14px;
   color: #dbe5fa;
 }

@@ -1,18 +1,16 @@
 import {
-  SiLaravel,
   SiReact,
   SiNextdotjs,
   SiPython,
-  SiVuedotjs,
   SiFastapi,
 } from "react-icons/si";
-import { FaJava } from "react-icons/fa";
+import { FaJava, FaLaravel, FaVuejs } from "react-icons/fa";
 
 export default function TechIcon({ name, size = 16 }) {
   const common = { size, "aria-hidden": true };
   switch (name) {
     case "Laravel":
-      return <SiLaravel {...common} color="#ff4b4b" />;
+      return <FaLaravel size={17} color="#ff4b4b" aria-hidden="true" />;
     case "React":
       return <SiReact {...common} color="#22d3ee" />;
     case "Next.js":
@@ -24,7 +22,7 @@ export default function TechIcon({ name, size = 16 }) {
     case "Python":
       return <SiPython {...common} color="#ffd43b" />;
     case "Vue.js":
-      return <SiVuedotjs {...common} color="#2dd4a8" />;
+      return <FaVuejs size={17} color="#35d3a7" aria-hidden="true" />;
     case "FastAPI":
       return <SiFastapi {...common} color="#14b8a6" />;
     case "Java":

@@ -1,9 +1,7 @@
 "use client";
 
-import { useId } from "react";
-
-export default function BrandLogo({ size = 52, className = "" }) {
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+export default function BrandLogo({ size = 52, className = "", idPrefix = "brand" }) {
+  const uid = idPrefix.replace(/[^a-zA-Z0-9_-]/g, "");
   const gradId = `brandH-${uid}`;
   const glowId = `brandHGlow-${uid}`;
 

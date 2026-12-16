@@ -164,13 +164,12 @@ export default function Dashboard() {
   const handleToggleAudio = useCallback(
     (messageId) => {
       if (playingId === messageId) {
-        stopAudio();
+        setPlayingId(null);
       } else {
-        setAudioElapsed(0);
         setPlayingId(messageId);
       }
     },
-    [playingId, stopAudio]
+    [playingId]
   );
 
   /* ---------- Global shortcuts ---------- */
@@ -592,7 +591,7 @@ export default function Dashboard() {
               <Menu size={21} />
             </button>
             <div className="mobile-brand">
-              <BrandLogo size={28} />
+              <BrandLogo size={28} idPrefix="mobile" />
               <span>Hridoy AI</span>
             </div>
             <div className="mobile-header-actions">

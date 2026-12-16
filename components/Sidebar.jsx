@@ -69,7 +69,7 @@ export default function Sidebar({
   return (
     <aside className={`sidebar ${mobileOpen ? "drawer-open" : ""}`} aria-label="Main navigation">
       <div className="brand">
-        <BrandLogo size={52} className="brand-logo" />
+        <BrandLogo size={52} className="brand-logo" idPrefix="sidebar" />
         <div className="brand-copy">
           <div className="brand-name">Hridoy AI</div>
           <div className="brand-tag">Developer • Creator • Innovator</div>

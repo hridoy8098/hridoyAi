@@ -254,7 +254,7 @@ function AiMessage({
           <AudioPlayer
             messageId={message.id}
             playing={isPlaying}
-            elapsed={isPlaying ? audioElapsed : 0}
+            elapsed={audioElapsed}
             duration={audioDuration}
             onToggle={onToggleAudio}
           />
