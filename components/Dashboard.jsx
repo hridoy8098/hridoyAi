@@ -390,18 +390,15 @@ export default function Dashboard() {
   const downloadResume = useCallback(() => {
     setMoreOpen(false);
     try {
-      const blob = new Blob([RESUME_TEXT], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.href = url;
-      link.download = "Hridoy-Hussain-Resume.txt";
+      link.href = "/assets/hridoy-hussain-cv.pdf";
+      link.download = "Hridoy-Hussain-CV.pdf";
       document.body.appendChild(link);
       link.click();
       link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Resume download started");
+      showToast("CV download started");
     } catch {
-      showToast("Unable to download the resume right now", "info");
+      showToast("Unable to download the CV right now", "info");
     }
   }, [showToast]);
 

@@ -3398,6 +3398,7 @@ h4 {
 .sheet-pill {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   height: 25px;
   padding: 0 11px;
   margin-bottom: 12px;
@@ -3413,6 +3414,7 @@ h4 {
 
 .sheet-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 16px;
@@ -3423,6 +3425,32 @@ h4 {
   font-size: 13.5px;
   font-weight: 600;
   color: #f2f7ff;
+}
+
+.sheet-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+
+.sheet-title-row .sheet-subtitle {
+  margin: 0;
+}
+
+.sheet-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.4px;
+  font-weight: 600;
+  color: #7fc4ff;
+  transition: color 0.16s ease;
+}
+
+.sheet-more:hover {
+  color: #ffffff;
 }
 
 /* --- portfolio section --- */
@@ -3464,17 +3492,78 @@ h4 {
 }
 
 .portfolio-hero-art {
+  position: relative;
+  display: block;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(64, 116, 214, 0.5);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 24px rgba(0, 80, 230, 0.18);
   transform: rotate(1.2deg);
+  text-decoration: none;
 }
 
 .portfolio-hero-art img {
   width: 100%;
   height: 196px;
   object-fit: cover;
+}
+
+.portfolio-hero-url {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(2, 11, 34, 0.82);
+  border: 1px solid rgba(90, 150, 255, 0.46);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #dceaff;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.portfolio-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  font-size: 11.2px;
+  color: #a9c1e5;
+}
+
+.portfolio-meta span,
+.portfolio-meta button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.portfolio-meta svg {
+  color: #7fb4ff;
+  flex: none;
+}
+
+.portfolio-meta button {
+  font-size: 11.2px;
+  font-weight: 500;
+  color: #bcd9ff;
+  transition: color 0.16s ease;
+}
+
+.portfolio-meta button:hover {
+  color: #ffffff;
+}
+
+.portfolio-meta-divider {
+  width: 1px;
+  height: 13px;
+  background: rgba(96, 149, 230, 0.42);
 }
 
 .stat-strip {
@@ -3534,6 +3623,8 @@ h4 {
   background: rgba(6, 22, 58, 0.72);
   border: 1px solid rgba(48, 100, 198, 0.42);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  color: inherit;
+  text-decoration: none;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -3545,11 +3636,25 @@ h4 {
 
 .project-tile-visual {
   position: relative;
-  height: 108px;
+  height: 122px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.project-tile-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.28s ease;
+}
+
+.project-tile:hover .project-tile-visual img {
+  transform: scale(1.035);
 }
 
 .project-tile-visual::after {

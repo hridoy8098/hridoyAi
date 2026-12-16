@@ -23,8 +23,9 @@ import {
   Settings,
   ExternalLink,
   BrainCircuit,
-  PenTool,
-  CloudCog,
+  Bot,
+  Network,
+  LayoutDashboard,
   Send,
   Check,
   CheckCheck,
@@ -280,7 +281,7 @@ function ContactDetails() {
           </span>
           {PROFILE.location}
         </div>
-        <a href="https://hridoyhussain.dev/" target="_blank" rel="noreferrer">
+        <a href="https://hridoyhussain.vercel.app/" target="_blank" rel="noreferrer">
           <span>
             <Globe size={16} />
           </span>
@@ -383,14 +384,24 @@ const SKILL_GROUPS = [
   },
 ];
 
-const SERVICE_ICONS = [Code2, BrainCircuit, PenTool, CloudCog];
+const SERVICE_ICONS = [Code2, BrainCircuit, Bot, Network, LayoutDashboard, BriefcaseBusiness];
 
 function ProjectCard({ project }) {
+  const Tag = project.href ? "a" : "article";
   return (
-    <article className="project-tile">
+    <Tag
+      className="project-tile"
+      href={project.href}
+      target={project.href ? "_blank" : undefined}
+      rel={project.href ? "noreferrer" : undefined}
+    >
       <div className="project-tile-visual" style={{ background: project.gradient }}>
-        <span className="project-tile-glyph">{project.glyph}</span>
-        <span className="project-tile-year">{project.year}</span>
+        {project.image ? (
+          <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+        ) : (
+          <span className="project-tile-glyph">{project.glyph}</span>
+        )}
+        <span className="project-tile-year">{project.badge || project.year}</span>
       </div>
       <div className="project-tile-body">
         <div className="project-tile-top">
@@ -405,7 +416,7 @@ function ProjectCard({ project }) {
           ))}
         </div>
       </div>
-    </article>
+    </Tag>
   );
 }
 
@@ -442,54 +453,99 @@ function SectionContent({
       <div className="sheet-content">
         <div className="portfolio-hero">
           <div>
-            <span className="sheet-pill">Available for work</span>
+            <span className="sheet-pill">
+              <span className="online-dot" aria-hidden="true" />
+              Available for freelance work
+            </span>
             <h3>
-              I build modern web apps, <span>AI products</span> and digital experiences.
+              Full-stack products
+              <br />
+              with <span>real AI/ML value.</span>
             </h3>
             <p>
-              Full-stack developer and AI engineer with 3+ years of experience turning ideas into
-              fast, reliable and beautiful products.
+              CSE graduate building products end-to-end — Laravel &amp; FastAPI backends,
+              Vue.js &amp; Next.js frontends, and AI/ML features designed for production.
             </p>
             <div className="sheet-actions">
               <button type="button" className="btn-primary" onClick={() => onAskAI("Show me my portfolio and latest projects")}>
                 <Sparkles size={15} />
                 Ask Hridoy AI
               </button>
-              <button type="button" className="btn-ghost" onClick={() => onNavigateSection("projects")}>
-                Explore projects
-                <ArrowRight size={15} />
+              <a
+                className="btn-ghost"
+                href="https://hridoyhussain.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit live site
+                <ExternalLink size={14} />
+              </a>
+            </div>
+            <div className="portfolio-meta">
+              <span>
+                <MapPin size={13} /> Dhaka, Bangladesh
+              </span>
+              <span className="portfolio-meta-divider" aria-hidden="true" />
+              <button type="button" onClick={onDownloadResume}>
+                <Download size={13} /> Download CV
               </button>
             </div>
           </div>
-          <div className="portfolio-hero-art">
-            <img src="/assets/portfolio-thumb.jpg" alt="Portfolio preview on a laptop" />
-          </div>
+          <a
+            className="portfolio-hero-art"
+            href="https://hridoyhussain.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open Hridoy Hussain's live portfolio site"
+          >
+            <img src="/assets/portfolio-thumb.jpg" alt="Hridoy Hussain's portfolio website preview" />
+            <span className="portfolio-hero-url">
+              <Globe size={12} /> hridoyhussain.vercel.app
+            </span>
+          </a>
         </div>
 
         <div className="stat-strip">
           <div>
-            <strong>20+</strong>
-            <span>Projects shipped</span>
+            <strong>4</strong>
+            <span>Featured projects</span>
           </div>
           <div>
-            <strong>3+</strong>
-            <span>Years experience</span>
+            <strong>13+</strong>
+            <span>ML workflow tabs</span>
           </div>
           <div>
-            <strong>12</strong>
-            <span>Happy clients</span>
+            <strong>B.Sc.</strong>
+            <span>CSE · ULAB</span>
           </div>
           <div>
-            <strong>85%</strong>
-            <span>Learning progress</span>
+            <strong>Open</strong>
+            <span>For freelance</span>
           </div>
         </div>
 
-        <h4 className="sheet-subtitle">Featured work</h4>
+        <div className="sheet-title-row">
+          <h4 className="sheet-subtitle">Featured work</h4>
+          <button type="button" className="sheet-more" onClick={() => onNavigateSection("projects")}>
+            All 4 projects
+            <ArrowRight size={13} />
+          </button>
+        </div>
         <div className="project-grid two">
-          {PROJECTS.slice(0, 2).map((project) => (
+          {PROJECTS.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
+        </div>
+
+        <div className="sheet-banner">
+          <div>
+            <strong>Have a project in mind?</strong>
+            <span>Available for full-stack builds, migrations and AI/ML integration.</span>
+          </div>
+          <button type="button" className="btn-primary" onClick={() => onNavigateSection("contact")}>
+            Let&apos;s talk
+            <ArrowRight size={15} />
+          </button>
         </div>
       </div>
     );
@@ -500,8 +556,8 @@ function SectionContent({
       <div className="sheet-content">
         <div className="sheet-intro-row">
           <p>
-            A selection of recent products across AI, commerce and developer tooling. Every project
-            is designed, engineered and shipped end-to-end.
+            A selection of real products across AI learning, ML tooling, full-stack platforms and
+            IoT — each one designed, engineered and shipped end-to-end.
           </p>
           <button type="button" className="btn-ghost small" onClick={() => onAskAI("Show me my portfolio and latest projects")}>
             <Sparkles size={14} />
@@ -657,7 +713,7 @@ function SectionContent({
     return (
       <div className="sheet-content">
         <div className="sheet-intro-row">
-          <p>From first sketch to production launch — here is how Hridoy can help your team.</p>
+          <p>From full-stack products to production AI/ML — here is how Hridoy can help your team.</p>
         </div>
         <div className="service-grid">
           {SERVICES.map((service, index) => {
