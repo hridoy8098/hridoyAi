@@ -6,12 +6,14 @@ import ContactForm from "@/components/ui/ContactForm";
 
 export default function ContactPage({ onSentContact }) {
   return (
-    <div className="sheet-content contact-sheet contact-page">
-      <div className="contact-sheet-info">
-        <ContactDetails />
-      </div>
-      <div className="contact-sheet-form">
-        <ContactForm compact onSent={onSentContact} />
+    <div className="fullscreen-content contact-page">
+      <div className="contact-grid">
+        <div className="contact-sheet-info">
+          <ContactDetails />
+        </div>
+        <div className="contact-sheet-form">
+          <ContactForm compact onSent={onSentContact} />
+        </div>
       </div>
     </div>
   );

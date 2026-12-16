@@ -5,9 +5,9 @@ import { ARTICLES } from "@/lib/data";
 
 export default function BlogPage({ onAskAI, onNavigateSection }) {
   return (
-    <div className="sheet-content blog-page">
-      <div className="sheet-intro-row">
-        <p>Notes on building AI products, modern full-stack engineering and delightful interfaces.</p>
+    <div className="fullscreen-content blog-page">
+      <div className="page-header-simple">
+        <p className="page-description">Notes on building AI products, modern full-stack engineering and delightful interfaces.</p>
       </div>
       <div className="article-list">
         {ARTICLES.map((article, index) => (

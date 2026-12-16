@@ -21,7 +21,13 @@ const STAGE_HEIGHT = 1024;
 
 function DashboardShellInner({ children }) {
   const pathname = usePathname();
-  const activeSection = pathname === "/" ? "dashboard" : pathname.replace(/^\//, "");
+  const isDashboard = pathname === "/";
+  const activeSection = isDashboard ? "dashboard" : pathname.replace(/^\//, "");
+
+  // For dashboard, we need to render the dashboard-specific components directly in the stage
+  // The children prop for dashboard should be null/empty since we render DashboardHome inline
+  const dashboardContent = isDashboard ? children : null;
+  const otherContent = isDashboard ? null : children;
   const {
     // State
     messages,
@@ -164,10 +170,141 @@ function DashboardShellInner({ children }) {
 
   return (
     <div className="app-root">
-      <div className="app-desktop" style={{ "--stage-scale": scale }}>
-        <div className={`stage ${glowOn ? "" : "no-glow"}`}>
-          {/* ambient background */}
-          <div className="stage-bg" aria-hidden="true">
+      {isDashboard ? (
+        /* Dashboard: Preserve existing stage-based layout */
+        <div className="app-desktop" style={{ "--stage-scale": scale }}>
+          <div className={`stage ${glowOn ? "" : "no-glow"}`}>
+            {/* ambient background */}
+            <div className="stage-bg" aria-hidden="true">
+              <span className="bg-orb bg-orb-left" />
+              <span className="bg-orb bg-orb-center" />
+              <span className="bg-orb bg-orb-floor" />
+              <span className="bg-orb bg-orb-right" />
+              <span className="bg-grid" />
+            </div>
+
+            <div className="mobile-header">
+              <button
+                type="button"
+                className="mobile-menu-btn"
+                aria-label="Open navigation"
+                onClick={() => setMobileNavOpen(true)}
+              >
+                <Menu size={21} />
+              </button>
+              <div className="mobile-brand">
+                <BrandLogo size={28} idPrefix="mobile" />
+                <span>Hridoy AI</span>
+              </div>
+              <div className="mobile-header-actions">
+                <button type="button" aria-label="Search" onClick={() => setSearchOpen(true)}>
+                  <Search size={19} />
+                </button>
+                <button type="button" aria-label="Notifications" onClick={openNotifications}>
+                  <Bell size={19} />
+                  {unreadIds.length > 0 && <span className="notif-badge">{unreadIds.length}</span>}
+                </button>
+              </div>
+            </div>
+
+            {mobileNavOpen && (
+              <button
+                type="button"
+                className="sidebar-scrim"
+                aria-label="Close navigation"
+                onClick={() => setMobileNavOpen(false)}
+              />
+            )}
+
+            <Sidebar
+              activeSection={activeSection}
+              onNavigate={onNavigateSection}
+              mobileOpen={mobileNavOpen}
+              onCloseMobile={() => setMobileNavOpen(false)}
+              onProfileClick={() => {
+                setMobileNavOpen(false);
+                setContactOpen(true);
+              }}
+            />
+
+            <TopBar
+              containerRef={notifAreaRef}
+              onOpenSearch={() => {
+                setSearchOpen(true);
+                setNotifOpen(false);
+                setMoreOpen(false);
+              }}
+              onToggleNotifications={openNotifications}
+              notificationsOpen={notifOpen}
+              unreadCount={unreadIds.length}
+              glowOn={glowOn}
+              onToggleGlow={toggleGlow}
+            />
+
+            {/* Dashboard content - direct children of stage for absolute positioning */}
+            {dashboardContent}
+
+            {/* Fixed panels that persist across routes */}
+            <RightRail goals={goals} completionLabel={completionLabel} onToggleGoal={toggleGoal} />
+
+            <Composer
+              containerRef={composerRef}
+              input={input}
+              onInputChange={setInput}
+              onSend={() => sendMessage()}
+              listening={listening}
+              onStartListening={toggleListening}
+              attachment={attachment}
+              onAttachClick={() => setMoreOpen(false)}
+              onFileChange={handleFileChange}
+              onRemoveAttachment={() => setAttachment(null)}
+              onQuickAction={handleQuickAction}
+              moreOpen={moreOpen}
+              setMoreOpen={setMoreOpen}
+              onMoreAction={handleMoreAction}
+              inputRef={inputRef}
+            />
+
+            <div className="footer-tagline" aria-hidden="true">
+              <span className="tagline-line left" />
+              <div className="tagline-text">
+                <span>Code</span>
+                <i>•</i>
+                <span>Create</span>
+                <i>•</i>
+                <span>Innovate</span>
+                <i>•</i>
+                <span>Inspire</span>
+              </div>
+              <span className="tagline-line right" />
+            </div>
+
+            {notifOpen && (
+              <div ref={notifPanelRef}>
+                <NotificationsPanel
+                  unreadIds={unreadIds}
+                  onMarkAllRead={markAllRead}
+                  onClose={() => setNotifOpen(false)}
+                  onItemClick={handleNotifClick}
+                />
+              </div>
+            )}
+
+            <SearchPalette
+              open={searchOpen}
+              onClose={() => setSearchOpen(false)}
+              onSelect={openSearchResult}
+            />
+
+            <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} onSent={handleContactSent} />
+
+            <Toast toast={toast} />
+          </div>
+        </div>
+      ) : (
+        /* Other pages: Full-screen layout with sidebar + main content */
+        <div className="app-fullscreen">
+          <div className="fullscreen-bg" aria-hidden="true">
             <span className="bg-orb bg-orb-left" />
             <span className="bg-orb bg-orb-center" />
             <span className="bg-orb bg-orb-floor" />
@@ -233,45 +370,9 @@ function DashboardShellInner({ children }) {
             onToggleGlow={toggleGlow}
           />
 
-          {/* Main content area - changes per route */}
-          <main className="main-content" style={{ "--stage-scale": scale }}>
+          <main className="fullscreen-main">
             {children}
           </main>
-
-          {/* Fixed panels that persist across routes */}
-          <RightRail goals={goals} completionLabel={completionLabel} onToggleGoal={toggleGoal} />
-
-          <Composer
-            containerRef={composerRef}
-            input={input}
-            onInputChange={setInput}
-            onSend={() => sendMessage()}
-            listening={listening}
-            onStartListening={toggleListening}
-            attachment={attachment}
-            onAttachClick={() => setMoreOpen(false)}
-            onFileChange={handleFileChange}
-            onRemoveAttachment={() => setAttachment(null)}
-            onQuickAction={handleQuickAction}
-            moreOpen={moreOpen}
-            setMoreOpen={setMoreOpen}
-            onMoreAction={handleMoreAction}
-            inputRef={inputRef}
-          />
-
-          <div className="footer-tagline" aria-hidden="true">
-            <span className="tagline-line left" />
-            <div className="tagline-text">
-              <span>Code</span>
-              <i>•</i>
-              <span>Create</span>
-              <i>•</i>
-              <span>Innovate</span>
-              <i>•</i>
-              <span>Inspire</span>
-            </div>
-            <span className="tagline-line right" />
-          </div>
 
           {notifOpen && (
             <div ref={notifPanelRef}>
@@ -294,7 +395,7 @@ function DashboardShellInner({ children }) {
 
           <Toast toast={toast} />
         </div>
-      </div>
+      )}
     </div>
   );
 }

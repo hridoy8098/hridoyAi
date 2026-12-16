@@ -25,9 +25,9 @@ export default function ServicesPage({ onAskAI, onNavigateSection }) {
   const { services } = useContent();
 
   return (
-    <div className="sheet-content services-page">
-      <div className="sheet-intro-row">
-        <p>From full-stack products to production AI/ML — here is how Hridoy can help your team.</p>
+    <div className="fullscreen-content services-page">
+      <div className="page-header-simple">
+        <p className="page-description">From full-stack products to production AI/ML — here is how Hridoy can help your team.</p>
       </div>
       <div className="service-grid">
         {services.map((service, index) => {
@@ -47,7 +47,7 @@ export default function ServicesPage({ onAskAI, onNavigateSection }) {
           );
         })}
       </div>
-      <div className="sheet-banner">
+      <div className="page-banner">
         <div>
           <strong>Have something else in mind?</strong>
           <span>Tell Hridoy AI what you need and get an instant starting point.</span>

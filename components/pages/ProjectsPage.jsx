@@ -8,9 +8,9 @@ export default function ProjectsPage({ onAskAI, onNavigateSection }) {
   const { projects } = useContent();
 
   return (
-    <div className="sheet-content projects-page">
-      <div className="sheet-intro-row">
-        <p>
+    <div className="fullscreen-content projects-page">
+      <div className="page-header-simple">
+        <p className="page-description">
           A selection of real products across AI learning, ML tooling, full-stack platforms and
           IoT — each one designed, engineered and shipped end-to-end.
         </p>

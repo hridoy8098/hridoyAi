@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   AlertTriangle,
   ArrowUpRight,
+  BarChart3,
   Boxes,
   Camera,
   ChevronDown,
@@ -24,6 +25,17 @@ import {
   Trash2,
   User,
   X,
+  Activity,
+  Globe,
+  Users,
+  Target,
+  Download,
+  Smartphone,
+  Monitor,
+  Tablet,
+  Filter,
+  Search,
+  ChevronLeft,
 } from "lucide-react";
 import AdminOverview from "./AdminOverview";
 import AdminProjects from "./AdminProjects";

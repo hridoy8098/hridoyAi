@@ -5,9 +5,9 @@ import { TESTIMONIALS } from "@/lib/data";
 
 export default function TestimonialsPage({ onAskAI, onNavigateSection }) {
   return (
-    <div className="sheet-content testimonials-page">
-      <div className="sheet-intro-row">
-        <p>Kind words from founders, product leaders and teams Hridoy has worked with.</p>
+    <div className="fullscreen-content testimonials-page">
+      <div className="page-header-simple">
+        <p className="page-description">Kind words from founders, product leaders and teams Hridoy has worked with.</p>
       </div>
       <div className="testimonial-grid">
         {TESTIMONIALS.map((item) => (

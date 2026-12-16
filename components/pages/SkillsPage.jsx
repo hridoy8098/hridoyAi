@@ -8,9 +8,9 @@ export default function SkillsPage({ onAskAI, onNavigateSection }) {
   const { skillGroups } = useContent();
 
   return (
-    <div className="sheet-content skills-page">
-      <div className="sheet-intro-row">
-        <p>Technologies Hridoy uses every day to design, build and ship complete products.</p>
+    <div className="fullscreen-content skills-page">
+      <div className="page-header-simple">
+        <p className="page-description">Technologies Hridoy uses every day to design, build and ship complete products.</p>
         <button type="button" className="btn-ghost small" onClick={() => onAskAI("Show me my skills")}>
           <Sparkles size={14} />
           Show in chat
@@ -41,7 +41,7 @@ export default function SkillsPage({ onAskAI, onNavigateSection }) {
         ))}
       </div>
       <div className="toolbelt">
-        <h4 className="sheet-subtitle">Toolbelt</h4>
+        <h2 className="section-title">Toolbelt</h2>
         <div className="toolbelt-tags">
           {["Tailwind CSS", "TypeScript", "Node.js", "MySQL", "PostgreSQL", "Docker", "Git", "REST APIs", "LangChain", "OpenAI"].map(
             (tag) => (

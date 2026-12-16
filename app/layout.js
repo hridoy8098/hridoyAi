@@ -21,6 +21,13 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <script
+          src="/analytics.js"
+          defer
+          data-config='{"heartbeatInterval":30000,"maxBatchSize":10,"trackLocalStorage":true,"respectDNT":true,"apiEndpoint":"/api/admin/analytics/track","heartbeatEndpoint":"/api/admin/analytics/heartbeat"}'
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

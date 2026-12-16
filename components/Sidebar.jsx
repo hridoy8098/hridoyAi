@@ -11,7 +11,6 @@ import {
   Box,
   PencilLine,
   MessagesSquare,
-  Settings,
   Mail,
   X,
 } from "lucide-react";
@@ -29,7 +28,6 @@ const NAV_ICONS = {
   services: Box,
   blog: PencilLine,
   testimonials: MessagesSquare,
-  settings: Settings,
   contact: Mail,
 };
 
@@ -42,7 +40,6 @@ const NAV_HREFS = {
   services: "/services",
   blog: "/blog",
   testimonials: "/testimonials",
-  settings: "/settings",
   contact: "/contact",
 };
 
@@ -103,80 +100,82 @@ export default function Sidebar({
 
   return (
     <aside className={`sidebar ${mobileOpen ? "drawer-open" : ""}`} aria-label="Main navigation">
-      <div className="brand">
-        <BrandLogo size={52} className="brand-logo" idPrefix="sidebar" />
-        <div className="brand-copy">
-          <div className="brand-name">Hridoy AI</div>
-          <div className="brand-tag">Developer • Creator • Innovator</div>
+      <div className="sidebar-inner">
+        <div className="brand">
+          <BrandLogo size={52} className="brand-logo" idPrefix="sidebar" />
+          <div className="brand-copy">
+            <div className="brand-name">Hridoy AI</div>
+            <div className="brand-tag">Developer • Creator • Innovator</div>
+          </div>
+          <button
+            type="button"
+            className="sidebar-close"
+            aria-label="Close menu"
+            onClick={onCloseMobile}
+          >
+            <X size={20} />
+          </button>
         </div>
-        <button
-          type="button"
-          className="sidebar-close"
-          aria-label="Close menu"
-          onClick={onCloseMobile}
-        >
-          <X size={20} />
+
+        <nav className="nav-list">
+          {NAV_ITEMS.map((item) => {
+            const Icon = NAV_ICONS[item.id];
+            const itemActive = isActive(item.id);
+            const href = NAV_HREFS[item.id];
+            return (
+              <Link
+                key={item.id}
+                href={href}
+                className={`nav-item ${itemActive ? "active" : ""}`}
+                aria-current={itemActive ? "page" : undefined}
+                onClick={() => {
+                  if (mobileOpen) onCloseMobile();
+                  if (onNavigate) onNavigate(item.id);
+                }}
+              >
+                <Icon
+                  size={28}
+                  strokeWidth={itemActive ? 2.1 : 1.8}
+                  fill={itemActive && item.id === "dashboard" ? "currentColor" : "none"}
+                  className="nav-icon"
+                />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="sidebar-divider" />
+
+        <div className="quick-links">
+          <div className="quick-title">Quick Links</div>
+          <div className="quick-list">
+            {quickLinks.map((link) => (
+              <a
+                key={link.id}
+                className="quick-link"
+                href={link.href}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <QuickLinkIcon id={link.id} />
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <button type="button" className="profile-card" onClick={onProfileClick}>
+          <span className="profile-avatar-wrap">
+            <img src="/assets/avatar.jpg" alt={profile.name} className="profile-avatar" />
+          </span>
+          <span className="profile-copy">
+            <span className="profile-name">{profile.name}</span>
+            <span className="profile-role">{shortRole}</span>
+          </span>
+          <span className="profile-online" aria-label="Online" />
         </button>
       </div>
-
-      <nav className="nav-list">
-        {NAV_ITEMS.map((item) => {
-          const Icon = NAV_ICONS[item.id];
-          const itemActive = isActive(item.id);
-          const href = NAV_HREFS[item.id];
-          return (
-            <Link
-              key={item.id}
-              href={href}
-              className={`nav-item ${itemActive ? "active" : ""}`}
-              aria-current={itemActive ? "page" : undefined}
-              onClick={() => {
-                if (mobileOpen) onCloseMobile();
-                if (onNavigate) onNavigate(item.id);
-              }}
-            >
-              <Icon
-                size={28}
-                strokeWidth={itemActive ? 2.1 : 1.8}
-                fill={itemActive && item.id === "dashboard" ? "currentColor" : "none"}
-                className="nav-icon"
-              />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-
-      <div className="sidebar-divider" />
-
-      <div className="quick-links">
-        <div className="quick-title">Quick Links</div>
-        <div className="quick-list">
-          {quickLinks.map((link) => (
-            <a
-              key={link.id}
-              className="quick-link"
-              href={link.href}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              <QuickLinkIcon id={link.id} />
-              <span>{link.label}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <button type="button" className="profile-card" onClick={onProfileClick}>
-        <span className="profile-avatar-wrap">
-          <img src="/assets/avatar.jpg" alt={profile.name} className="profile-avatar" />
-        </span>
-        <span className="profile-copy">
-          <span className="profile-name">{profile.name}</span>
-          <span className="profile-role">{shortRole}</span>
-        </span>
-        <span className="profile-online" aria-label="Online" />
-      </button>
     </aside>
   );
 }

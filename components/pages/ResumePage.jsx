@@ -10,11 +10,11 @@ export default function ResumePage({ onDownloadResume, onNavigateSection }) {
     : `https://${profile.website}`;
 
   return (
-    <div className="sheet-content resume-sheet resume-page">
-      <div className="resume-top">
+    <div className="fullscreen-content resume-page">
+      <div className="resume-header">
         <div>
-          <h3>{profile.name}</h3>
-          <p>{profile.title}</p>
+          <h1 className="page-title">{profile.name}</h1>
+          <p className="page-subtitle">{profile.title}</p>
           <div className="resume-meta">
             <span>
               <MapPin size={13} /> {profile.location}
@@ -34,7 +34,7 @@ export default function ResumePage({ onDownloadResume, onNavigateSection }) {
       </div>
 
       <div className="resume-block">
-        <h4>Profile</h4>
+        <h2 className="section-title">Profile</h2>
         <p>
           Full-stack developer and AI/ML engineer building modern web applications, AI solutions and
           digital products. I care about clean architecture, thoughtful design and measurable
@@ -43,7 +43,7 @@ export default function ResumePage({ onDownloadResume, onNavigateSection }) {
       </div>
 
       <div className="resume-block">
-        <h4>Experience</h4>
+        <h2 className="section-title">Experience</h2>
         <div className="resume-timeline">
           <div>
             <span className="resume-dot" />
@@ -79,7 +79,7 @@ export default function ResumePage({ onDownloadResume, onNavigateSection }) {
 
       <div className="resume-grid">
         <div className="resume-block">
-          <h4>Core Skills</h4>
+          <h2 className="section-title">Core Skills</h2>
           <div className="toolbelt-tags">
             {["React", "Next.js", "Vue.js", "Laravel", "PHP", "Python", "FastAPI", "Java"].map((tag) => (
               <span key={tag}>{tag}</span>
@@ -87,7 +87,7 @@ export default function ResumePage({ onDownloadResume, onNavigateSection }) {
           </div>
         </div>
         <div className="resume-block">
-          <h4>Education</h4>
+          <h2 className="section-title">Education</h2>
           <strong className="resume-edu">B.Sc. in Computer Science &amp; Engineering</strong>
           <p className="resume-edu-sub">Focus on software systems and machine learning.</p>
         </div>

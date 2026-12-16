@@ -13,23 +13,23 @@ export default function PortfolioPage({ onAskAI, onDownloadResume, onNavigateSec
     : `https://${profile.website}`;
 
   return (
-    <div className="sheet-content portfolio-page">
-      <div className="portfolio-hero">
+    <div className="fullscreen-content portfolio-page">
+      <div className="page-header">
         <div>
           <span className="sheet-pill">
             <span className="online-dot" aria-hidden="true" />
             Available for freelance work
           </span>
-          <h3>
+          <h1 className="page-title">
             Full-stack products
             <br />
             with <span>real AI/ML value.</span>
-          </h3>
-          <p>
+          </h1>
+          <p className="page-description">
             CSE graduate building products end-to-end — Laravel &amp; FastAPI backends,
             Vue.js &amp; Next.js frontends, and AI/ML features designed for production.
           </p>
-          <div className="sheet-actions">
+          <div className="page-actions">
             <button type="button" className="btn-primary" onClick={() => onAskAI("Show me my portfolio and latest projects")}>
               <Sparkles size={15} />
               Ask Hridoy AI
@@ -44,25 +44,25 @@ export default function PortfolioPage({ onAskAI, onDownloadResume, onNavigateSec
               <ExternalLink size={14} />
             </a>
           </div>
-          <div className="portfolio-meta">
+          <div className="page-meta">
             <span>
               <MapPin size={13} /> Dhaka, Bangladesh
             </span>
-            <span className="portfolio-meta-divider" aria-hidden="true" />
+            <span className="page-meta-divider" aria-hidden="true" />
             <button type="button" onClick={onDownloadResume}>
               <Download size={13} /> Download CV
             </button>
           </div>
         </div>
         <a
-          className="portfolio-hero-art"
+          className="page-hero-art"
           href="https://hridoyhussain.vercel.app/"
           target="_blank"
           rel="noreferrer"
           aria-label="Open Hridoy Hussain's live portfolio site"
         >
           <img src="/assets/portfolio-thumb.jpg" alt="Hridoy Hussain's portfolio website preview" />
-          <span className="portfolio-hero-url">
+          <span className="page-hero-url">
             <Globe size={12} /> hridoyhussain.vercel.app
           </span>
         </a>
@@ -87,9 +87,9 @@ export default function PortfolioPage({ onAskAI, onDownloadResume, onNavigateSec
         </div>
       </div>
 
-      <div className="sheet-title-row">
-        <h4 className="sheet-subtitle">Featured work</h4>
-        <button type="button" className="sheet-more" onClick={() => onNavigateSection("projects")}>
+      <div className="section-header">
+        <h2 className="section-title">Featured work</h2>
+        <button type="button" className="section-more" onClick={() => onNavigateSection("projects")}>
           All {projects.length} projects
           <ArrowRight size={13} />
         </button>
@@ -100,7 +100,7 @@ export default function PortfolioPage({ onAskAI, onDownloadResume, onNavigateSec
         ))}
       </div>
 
-      <div className="sheet-banner">
+      <div className="page-banner">
         <div>
           <strong>Have a project in mind?</strong>
           <span>Available for full-stack builds, migrations and AI/ML integration.</span>
