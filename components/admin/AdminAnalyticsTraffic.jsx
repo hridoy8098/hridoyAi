@@ -1,0 +1,222 @@
+"use client";
+
+import { useState } from "react";
+import { Globe, ExternalLink, Users, Activity, BarChart3, TrendingUp, ChevronRight } from "lucide-react";
+
+export default function AdminAnalyticsTraffic({ data, range, onRangeChange, onRefresh }) {
+  const { traffic, timeSeries } = data;
+  const [chartMetric, setChartMetric] = useState('visitors');
+
+  return (
+    <div className="admin-analytics-traffic">
+      <section className="admin-welcome">
+        <div>
+          <span className="admin-eyebrow">
+            <Globe size={14} />
+            Traffic Analytics
+          </span>
+          <h1>Traffic Sources</h1>
+          <p>Understand where your visitors come from and how they find your website.</p>
+        </div>
+        <div className="admin-welcome-side">
+          <select
+            className="admin-select"
+            value={range}
+            onChange={(e) => onRangeChange(e.target.value)}
+          >
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+          </select>
+          <button
+            type="button"
+            className="admin-btn admin-btn-ghost admin-btn-sm"
+            onClick={onRefresh}
+          >
+            <Activity size={14} className="admin-spin" />
+            Refresh
+          </button>
+        </div>
+      </section>
+
+      <div className="admin-stats-grid">
+        <div className="admin-stat-card accent-blue">
+          <div className="admin-stat-icon"><Globe size={22} /></div>
+          <div>
+            <strong>{traffic.reduce((sum, s) => sum + (s.visitors || 0), 0)}</strong>
+            <span>Total Visitors</span>
+          </div>
+        </div>
+        <div className="admin-stat-card accent-violet">
+          <div className="admin-stat-icon"><Users size={22} /></div>
+          <div>
+            <strong>{traffic.reduce((sum, s) => sum + (s.sessions || 0), 0)}</strong>
+            <span>Total Sessions</span>
+          </div>
+        </div>
+        <div className="admin-stat-card accent-cyan">
+          <div className="admin-stat-icon"><Activity size={22} /></div>
+          <div>
+            <strong>{traffic.reduce((sum, s) => sum + (s.page_views || 0), 0)}</strong>
+            <span>Page Views</span>
+          </div>
+        </div>
+        <div className="admin-stat-card accent-amber">
+          <div className="admin-stat-icon"><TrendingUp size={22} /></div>
+          <div>
+            <strong>{traffic.length}</strong>
+            <span>Traffic Sources</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="admin-overview-grid">
+        <section className="admin-panel admin-span-2">
+          <header className="admin-panel-head">
+            <div>
+              <h2>All Traffic Sources</h2>
+              <p>Breakdown by source, medium, and campaign</p>
+            </div>
+          </header>
+          <div className="admin-table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Medium</th>
+                  <th>Campaign</th>
+                  <th>Visitors</th>
+                  <th>Sessions</th>
+                  <th>Page Views</th>
+                  <th>Pages/Session</th>
+                </tr>
+              </thead>
+              <tbody>
+                {traffic.map((source, i) => (
+                  <tr key={i}>
+                    <td>
+                      <div className="admin-source-cell">
+                        <span className={`admin-source-icon accent-${["blue", "violet", "cyan", "amber", "mint", "red"][i % 6]}`}>
+                          {getSourceIcon(source.source)}
+                        </span>
+                        <strong>{formatSource(source.source)}</strong>
+                      </div>
+                    </td>
+                    <td>{source.medium || '—'}</td>
+                    <td>{source.campaign || '—'}</td>
+                    <td>{source.visitors?.toLocaleString() || 0}</td>
+                    <td>{source.sessions?.toLocaleString() || 0}</td>
+                    <td>{source.page_views?.toLocaleString() || 0}</td>
+                    <td>{source.sessions > 0 ? (source.page_views / source.sessions).toFixed(1) : 0}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="admin-panel admin-span-2">
+          <header className="admin-panel-head">
+            <div>
+              <h2>Traffic Trend</h2>
+              <p>Daily visitors over time</p>
+            </div>
+            <div className="admin-chart-controls">
+              <select
+                className="admin-select admin-select-sm"
+                value={chartMetric}
+                onChange={(e) => setChartMetric(e.target.value)}
+              >
+                <option value="visitors">Visitors</option>
+                <option value="sessions">Sessions</option>
+                <option value="page_views">Page Views</option>
+              </select>
+            </div>
+          </header>
+          <div className="admin-chart-container" style={{ height: 300 }}>
+            <div className="admin-simple-chart">
+              {timeSeries.map((point, i) => (
+                <div
+                  key={i}
+                  className="admin-chart-bar"
+                  style={{
+                    height: timeSeries.length > 0 ? `${(point.value / Math.max(...timeSeries.map(d => d.value), 1)) * 100}%` : '0%',
+                    background: `var(--adm-${["blue", "violet", "cyan", "amber", "mint", "red"][i % 6]})`
+                  }}
+                  title={`${point.date}: ${point.value}`}
+                />
+              ))}
+            </div>
+            <div className="admin-chart-labels">
+              {timeSeries.map((point, i) => (
+                <span key={i} style={{ width: `${100 / timeSeries.length}%` }}>
+                  {point.date.split('-').slice(1).join('-')}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="admin-panel admin-span-2">
+          <header className="admin-panel-head">
+            <div>
+              <h2>Referrer Details</h2>
+              <p>Top referring domains and pages</p>
+            </div>
+          </header>
+          <div className="admin-referrer-list">
+            {traffic.filter(s => s.source !== 'direct').map((source, i) => (
+              <div key={i} className="admin-referrer-row">
+                <div className="admin-referrer-info">
+                  <span className={`admin-source-icon accent-${["blue", "violet", "cyan", "amber", "mint", "red"][i % 6]}`}>
+                    {getSourceIcon(source.source)}
+                  </span>
+                  <div>
+                    <strong>{formatSource(source.source)}</strong>
+                    <small>{source.medium ? `${source.medium}` : ''} {source.campaign ? `/ ${source.campaign}` : ''}</small>
+                  </div>
+                </div>
+                <div className="admin-referrer-stats">
+                  <span>{source.visitors?.toLocaleString() || 0} visitors</span>
+                  <span>{source.sessions?.toLocaleString() || 0} sessions</span>
+                  <span>{source.page_views?.toLocaleString() || 0} views</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function getSourceIcon(source) {
+  const icons = {
+    google: <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>,
+    facebook: <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.992 3.878 11.028 9.14 11.922v-8.295H6.55V12h2.655v6.921h3.43V12h3.926l.524-3.96H13.84V7.393c0-1.139.262-1.893 1.647-1.893.938 0 1.842.117 1.842.117v2.052h-1.158c-1 0-1.218.488-1.218 1.218v1.472h2.266l-.308 2.438h-2.958V24c5.457-1.538 9.14-6.564 9.14-11.927z"/></svg>,
+    linkedin: <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>,
+    youtube: <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12 9.545 15.568z"/></svg>,
+    twitter: <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#1DA1F2" d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.942c0 .39.045.765.127 1.13a4.934 4.934 0 0 1-4.415-2.226v.059a4.933 4.933 0 0 0 3.946 4.827 4.9 4.9 0 0 1-2.223-.062c.619 1.94 2.403 3.359 4.542 3.396-.004.194-.004.389-.004.584 0 2.382 1.7 4.376 3.965 4.827a4.925 4.925 0 0 1-2.229.08c.627.198 1.26.3 1.912.3a4.902 4.902 0 0 0 4.902-4.902c0-.075-.002-.15-.006-.223A13.949 13.949 0 0 0 24 4.597z"/></svg>,
+    github: <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#333" d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>,
+    direct: <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#6B7280" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+  };
+  return icons[source.toLowerCase()] || icons.direct;
+}
+
+function formatSource(source) {
+  const names = {
+    google: 'Google',
+    facebook: 'Facebook',
+    linkedin: 'LinkedIn',
+    youtube: 'YouTube',
+    twitter: 'Twitter',
+    github: 'GitHub',
+    direct: 'Direct',
+    referral: 'Referral'
+  };
+  return names[source.toLowerCase()] || source.charAt(0).toUpperCase() + source.slice(1);
+}
+
+export default AdminAnalyticsTraffic;

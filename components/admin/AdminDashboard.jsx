@@ -19,6 +19,7 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  MousePointer,
   RefreshCw,
   Settings,
   Sparkles,
@@ -96,6 +97,78 @@ const NAV_ITEMS = [
     Icon: Settings,
     href: "/admin/settings",
   },
+  {
+    id: "analytics-overview",
+    label: "Analytics",
+    title: "Analytics Overview",
+    subtitle: "Complete website analytics and visitor insights.",
+    Icon: BarChart3,
+    href: "/admin/analytics/overview",
+  },
+  {
+    id: "analytics-live",
+    label: "Live Visitors",
+    title: "Live Visitors",
+    subtitle: "Real-time visitor monitoring.",
+    Icon: Activity,
+    href: "/admin/analytics/live",
+  },
+  {
+    id: "analytics-traffic",
+    label: "Traffic",
+    title: "Traffic Sources",
+    subtitle: "Where your visitors come from.",
+    Icon: Globe,
+    href: "/admin/analytics/traffic",
+  },
+  {
+    id: "analytics-pages",
+    label: "Pages",
+    title: "Page Analytics",
+    subtitle: "Page performance and engagement.",
+    Icon: MousePointer,
+    href: "/admin/analytics/pages",
+  },
+  {
+    id: "analytics-events",
+    label: "Events",
+    title: "Event Analytics",
+    subtitle: "Visitor interactions and conversions.",
+    Icon: Target,
+    href: "/admin/analytics/events",
+  },
+  {
+    id: "analytics-conversions",
+    label: "Conversions",
+    title: "Conversion Analytics",
+    subtitle: "Track leads and business outcomes.",
+    Icon: Target,
+    href: "/admin/analytics/conversions",
+  },
+  {
+    id: "analytics-geography",
+    label: "Geography",
+    title: "Geographic Analytics",
+    subtitle: "Visitor locations worldwide.",
+    Icon: Globe,
+    href: "/admin/analytics/geography",
+  },
+  {
+    id: "analytics-devices",
+    label: "Devices",
+    title: "Device Analytics",
+    subtitle: "Browser, OS, and device breakdown.",
+    Icon: Smartphone,
+    href: "/admin/analytics/devices",
+  },
+  {
+    id: "analytics-settings",
+    label: "Analytics Settings",
+    title: "Analytics Settings",
+    subtitle: "Configure tracking and privacy.",
+    Icon: Settings,
+    href: "/admin/analytics/settings",
+  },
 ];
 
 const RESOURCE_BY_TYPE = {
@@ -156,6 +229,10 @@ export default function AdminDashboard({ initialData, user, dbError = "", defaul
   });
   const [profileSaving, setProfileSaving] = useState(false);
   const [avatarUploading, setAvatarUploading] = useState(false);
+  // Analytics state
+  const [analyticsRange, setAnalyticsRange] = useState("7d");
+  const [analyticsData, setAnalyticsData] = useState(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const toastTimer = useRef(null);
 
   const active = NAV_ITEMS.find((item) => item.id === currentTab) || NAV_ITEMS[0];
@@ -165,6 +242,48 @@ export default function AdminDashboard({ initialData, user, dbError = "", defaul
     setToast({ type, text });
     if (toastTimer.current) clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 3600);
+  }, [showToast]);
+
+  // Analytics functions
+  const refreshAnalytics = useCallback(async () => {
+    if (!currentTab.startsWith("analytics")) return true;
+    setAnalyticsLoading(true);
+    try {
+      const response = await adminRequest(`/api/admin/analytics/data?type=summary&range=${analyticsRange}`);
+      if (response.ok && response.data) {
+        setAnalyticsData(prev => ({ ...prev, summary: response.data }));
+      }
+      return true;
+    } catch (error) {
+      showToast("error", error.message);
+      return false;
+    } finally {
+      setAnalyticsLoading(false);
+    }
+  }, [analyticsRange, showToast]);
+
+  const saveAnalyticsSettings = useCallback(async (settings) => {
+    setSaving(true);
+    try {
+      const response = await adminRequest("/api/admin/analytics/data", {
+        method: "PUT",
+        body: JSON.stringify({ type: 'settings', settings })
+      });
+      if (response.ok) {
+        showToast("success", "Analytics settings saved.");
+        return true;
+      }
+      throw new Error(response.error || "Failed to save settings");
+    } catch (error) {
+      showToast("error", error.message);
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  }, [showToast]);
+
+  const openSession = useCallback((sessionId) => {
+    window.location.href = `/admin/analytics/sessions/${sessionId}`;
   }, []);
 
   useEffect(() => {
@@ -742,6 +861,85 @@ export default function AdminDashboard({ initialData, user, dbError = "", defaul
 
           {currentTab === "settings" && (
             <AdminSettings settings={data.settings} onSave={saveSettings} saving={saving} />
+          )}
+
+          {currentTab === "analytics-overview" && (
+            <AdminAnalyticsOverview
+              data={data.analytics}
+              range={analyticsRange}
+              onRangeChange={setAnalyticsRange}
+              onRefresh={refreshAnalytics}
+            />
+          )}
+
+          {currentTab === "analytics-live" && (
+            <AdminAnalyticsLive
+              data={data.analytics}
+              onRefresh={refreshAnalytics}
+              onOpenSession={openSession}
+            />
+          )}
+
+          {currentTab === "analytics-traffic" && (
+            <AdminAnalyticsTraffic
+              data={data.analytics}
+              range={analyticsRange}
+              onRangeChange={setAnalyticsRange}
+              onRefresh={refreshAnalytics}
+            />
+          )}
+
+          {currentTab === "analytics-pages" && (
+            <AdminAnalyticsPages
+              data={data.analytics}
+              range={analyticsRange}
+              onRangeChange={setAnalyticsRange}
+              onRefresh={refreshAnalytics}
+            />
+          )}
+
+          {currentTab === "analytics-events" && (
+            <AdminAnalyticsEvents
+              data={data.analytics}
+              range={analyticsRange}
+              onRangeChange={setAnalyticsRange}
+              onRefresh={refreshAnalytics}
+            />
+          )}
+
+          {currentTab === "analytics-conversions" && (
+            <AdminAnalyticsConversions
+              data={data.analytics}
+              range={analyticsRange}
+              onRangeChange={setAnalyticsRange}
+              onRefresh={refreshAnalytics}
+            />
+          )}
+
+          {currentTab === "analytics-geography" && (
+            <AdminAnalyticsGeography
+              data={data.analytics}
+              range={analyticsRange}
+              onRangeChange={setAnalyticsRange}
+              onRefresh={refreshAnalytics}
+            />
+          )}
+
+          {currentTab === "analytics-devices" && (
+            <AdminAnalyticsDevices
+              data={data.analytics}
+              range={analyticsRange}
+              onRangeChange={setAnalyticsRange}
+              onRefresh={refreshAnalytics}
+            />
+          )}
+
+          {currentTab === "analytics-settings" && (
+            <AdminAnalyticsSettings
+              settings={data.analytics?.settings}
+              onSave={saveAnalyticsSettings}
+              saving={saving}
+            />
           )}
         </main>
       </div>

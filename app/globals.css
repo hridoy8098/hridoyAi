@@ -6388,7 +6388,158 @@ h4 {
   }
 }
 
-/* Respect reduced motion */
+/* ============================================================
+   Scroll Reveal Animations
+   ============================================================ */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: reveal-up 0.7s ease-out forwards;
+}
+
+.reveal.fade {
+  animation-name: reveal-fade;
+}
+
+.reveal.scale {
+  animation-name: reveal-scale;
+}
+
+.reveal.delay-0 { animation-delay: 0ms; }
+.reveal.delay-1 { animation-delay: 100ms; }
+.reveal.delay-2 { animation-delay: 200ms; }
+.reveal.delay-3 { animation-delay: 300ms; }
+.reveal.delay-4 { animation-delay: 400ms; }
+.reveal.delay-5 { animation-delay: 500ms; }
+.reveal.delay-6 { animation-delay: 600ms; }
+.reveal.delay-7 { animation-delay: 700ms; }
+.reveal.delay-8 { animation-delay: 800ms; }
+.reveal.delay-9 { animation-delay: 900ms; }
+.reveal.delay-10 { animation-delay: 1000ms; }
+
+/* Staggered children reveal */
+.stagger-children > * {
+  opacity: 0;
+  animation: reveal-up 0.6s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 500ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 600ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 700ms; }
+.stagger-children > *:nth-child(9) { animation-delay: 800ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 900ms; }
+.stagger-children > *:nth-child(11) { animation-delay: 1000ms; }
+.stagger-children > *:nth-child(12) { animation-delay: 1100ms; }
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling for fullscreen content */
+.fullscreen-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(14, 165, 233, 0.4) transparent;
+}
+
+.fullscreen-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.fullscreen-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fullscreen-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.6), rgba(14, 165, 233, 0.3));
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.fullscreen-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.8), rgba(14, 165, 233, 0.5));
+}
+
+/* Page hero animations */
+.page-hero {
+  opacity: 0;
+  animation: reveal-up 0.8s ease-out forwards;
+}
+
+/* Scroll top button */
+.scroll-top-btn {
+  animation: slideUpFade 0.3s ease-out;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}
+
+/* Preloader */
+.preloader {
+  animation: none;
+}
+
+.preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Respect reduced motion
+   ============================================================ */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -6397,5 +6548,22 @@ h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .stagger-children > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .preloader-logo,
+  .preloader-ring,
+  .preloader-check {
+    animation: none !important;
+  }
+
+  .scroll-top-btn {
+    animation: none !important;
   }
 }
