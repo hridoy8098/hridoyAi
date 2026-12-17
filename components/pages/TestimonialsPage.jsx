@@ -1,44 +1,50 @@
-"use client";
+﻿"use client";
 
 import { Quote, Sparkles, ArrowRight } from "lucide-react";
 import { TESTIMONIALS } from "@/lib/data";
+import PageHero from "@/components/layout/PageHero";
+import SectionReveal from "@/components/ui/SectionReveal";
+import SectionTitle from "@/components/ui/SectionTitle";
+import TestimonialCard from "@/components/ui/TestimonialCard";
 
 export default function TestimonialsPage({ onAskAI, onNavigateSection }) {
   return (
     <div className="fullscreen-content testimonials-page">
-      <div className="page-header-simple">
-        <p className="page-description">Kind words from founders, product leaders and teams Hridoy has worked with.</p>
-      </div>
-      <div className="testimonial-grid">
-        {TESTIMONIALS.map((item) => (
-          <article className="testimonial-card" key={item.name}>
-            <Quote size={24} className="testimonial-quote" />
-            <p>“{item.quote}”</p>
-            <div className="testimonial-person">
-              <span className="testimonial-avatar">{item.name.charAt(0)}</span>
-              <div>
-                <strong>{item.name}</strong>
-                <span>{item.role}</span>
-              </div>
-              <div className="testimonial-stars">★★★★★</div>
-            </div>
-          </article>
-        ))}
-      </div>
-      <div className="stat-strip compact">
-        <div>
-          <strong>4.9/5</strong>
-          <span>Average rating</span>
+      <PageHero
+        title="Testimonials"
+        subtitle="Kind words from founders, product leaders and teams I've worked with"
+      />
+
+      <SectionReveal delay={100}>
+        <div className="testimonial-grid stagger-children">
+          {TESTIMONIALS.map((item) => (
+            <TestimonialCard key={item.name} testimonial={item} />
+          ))}
         </div>
-        <div>
-          <strong>12</strong>
-          <span>Happy clients</span>
+      </SectionReveal>
+
+      <SectionReveal delay={300}>
+        <div className="stat-strip compact stagger-children">
+          <div>
+            <strong>4.9/5</strong>
+            <span>Average rating</span>
+          </div>
+          <div>
+            <strong>12</strong>
+            <span>Happy clients</span>
+          </div>
+          <div>
+            <strong>100%</strong>
+            <span>Would work again</span>
+          </div>
         </div>
-        <div>
-          <strong>100%</strong>
-          <span>Would work again</span>
-        </div>
-      </div>
+      </SectionReveal>
     </div>
   );
 }
+
+
+
+
+
+

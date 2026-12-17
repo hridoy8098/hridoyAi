@@ -1,6 +1,8 @@
-"use client";
+﻿"use client";
 
-import { SectionReveal } from "@/components/ui/SectionReveal";
+import SectionReveal from "@/components/ui/SectionReveal";
+
+const pageHeroStyles = ".page-hero {\n  position: relative;\n  padding: 4rem 0 3rem;\n  overflow: hidden;\n}\n.hero-inner {\n  position: relative;\n  z-index: 1;\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 0 1.5rem;\n}\n.hero-badge {\n  background: rgba(16, 185, 129, 0.15);\n  border: 1px solid rgba(16, 185, 129, 0.3);\n  color: #10b981;\n}\n.hero-title {\n  font-size: clamp(2.25rem, 5vw, 4rem);\n  line-height: 1.1;\n  letter-spacing: -0.02em;\n}\n.hero-subtitle {\n  font-size: clamp(1.125rem, 2.5vw, 1.5rem);\n  font-weight: 400;\n  letter-spacing: -0.01em;\n}\n.hero-description {\n  font-size: clamp(1rem, 2vw, 1.125rem);\n  line-height: 1.7;\n}\n@media (max-width: 768px) {\n  .page-hero {\n    padding: 3rem 0 2rem;\n  }\n}\n";
 
 interface PageHeroProps {
   title: string;
@@ -68,45 +70,6 @@ export default function PageHero({
           </SectionReveal>
         )}
       </div>
-
-      <style jsx>{`
-        .page-hero {
-          position: relative;
-          padding: 4rem 0 3rem;
-          overflow: hidden;
-        }
-        .hero-inner {
-          position: relative;
-          z-index: 1;
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 1.5rem;
-        }
-        .hero-badge {
-          background: rgba(16, 185, 129, 0.15);
-          border: 1px solid rgba(16, 185, 129, 0.3);
-          color: #10b981;
-        }
-        .hero-title {
-          font-size: clamp(2.25rem, 5vw, 4rem);
-          line-height: 1.1;
-          letter-spacing: -0.02em;
-        }
-        .hero-subtitle {
-          font-size: clamp(1.125rem, 2.5vw, 1.5rem);
-          font-weight: 400;
-          letter-spacing: -0.01em;
-        }
-        .hero-description {
-          font-size: clamp(1rem, 2vw, 1.125rem);
-          line-height: 1.7;
-        }
-        @media (max-width: 768px) {
-          .page-hero {
-            padding: 3rem 0 2rem;
-          }
-        }
-      `}
     </section>
   );
 }

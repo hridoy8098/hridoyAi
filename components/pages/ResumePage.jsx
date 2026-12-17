@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useContent } from "@/components/ContentContext";
 import { MapPin, Mail, Globe, Download, ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/layout/PageHero";
-import { SectionReveal } from "@/components/ui/SectionReveal";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import PageHero from "@/components/layout/PageHero";
+import SectionReveal from "@/components/ui/SectionReveal";
+import SectionTitle from "@/components/ui/SectionTitle";
 import ResumeTimeline from "@/components/ui/ResumeTimeline";
 
 export default function ResumePage({ onDownloadResume, onNavigateSection }) {
@@ -16,7 +16,7 @@ export default function ResumePage({ onDownloadResume, onNavigateSection }) {
   const experiences = [
     {
       role: "Full-Stack Developer & AI Engineer",
-      period: "2023 — Present",
+      period: "2023 â€” Present",
       company: "Freelance / Remote",
       bullets: [
         "Designed and shipped 20+ web and AI products for startups and founders.",
@@ -26,7 +26,7 @@ export default function ResumePage({ onDownloadResume, onNavigateSection }) {
     },
     {
       role: "Web Developer",
-      period: "2021 — 2023",
+      period: "2021 â€” 2023",
       company: "Product Studio",
       bullets: [
         "Delivered Laravel and Vue.js platforms for clients across commerce and education.",
@@ -105,3 +105,10 @@ export default function ResumePage({ onDownloadResume, onNavigateSection }) {
     </div>
   );
 }
+
+
+
+
+
+
+

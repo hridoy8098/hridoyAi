@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { SectionReveal } from "@/components/ui/SectionReveal";
+import SectionReveal from "@/components/ui/SectionReveal";
 
 interface SkillGroupProps {
   group: {
@@ -37,3 +37,5 @@ export default function SkillGroup({ group, delay = 0 }: SkillGroupProps) {
     </SectionReveal>
   );
 }
+
+

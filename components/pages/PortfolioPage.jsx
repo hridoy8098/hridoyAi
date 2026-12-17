@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useContent } from "@/components/ContentContext";
 import { ArrowRight, MapPin, Download, Globe, ExternalLink, Sparkles } from "lucide-react";
 import ProjectCard from "@/components/ui/ProjectCard";
-import { PageHero } from "@/components/layout/PageHero";
-import { SectionReveal } from "@/components/ui/SectionReveal";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import PageHero from "@/components/layout/PageHero";
+import SectionReveal from "@/components/ui/SectionReveal";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 export default function PortfolioPage({ onAskAI, onDownloadResume, onNavigateSection }) {
   const { projects, profile } = useContent();
@@ -20,7 +20,7 @@ export default function PortfolioPage({ onAskAI, onDownloadResume, onNavigateSec
       <PageHero
         title="My Portfolio"
         subtitle="Full-stack products with real AI/ML value"
-        description="CSE graduate building products end-to-end — Laravel & FastAPI backends, Vue.js & Next.js frontends, and AI/ML features designed for production."
+        description="CSE graduate building products end-to-end â€” Laravel & FastAPI backends, Vue.js & Next.js frontends, and AI/ML features designed for production."
         badge="Available for freelance work"
         actions={(
           <>
@@ -53,7 +53,7 @@ export default function PortfolioPage({ onAskAI, onDownloadResume, onNavigateSec
           </div>
           <div>
             <strong>B.Sc.</strong>
-            <span>CSE · ULAB</span>
+            <span>CSE Â· ULAB</span>
           </div>
           <div>
             <strong>Open</strong>
@@ -120,3 +120,9 @@ export default function PortfolioPage({ onAskAI, onDownloadResume, onNavigateSec
     </div>
   );
 }
+
+
+
+
+
+

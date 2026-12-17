@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useContent } from "@/components/ContentContext";
 import { Sparkles, ArrowRight } from "lucide-react";
 import TechIcon from "@/components/TechIcon";
-import { PageHero } from "@/components/layout/PageHero";
-import { SectionReveal } from "@/components/ui/SectionReveal";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import PageHero from "@/components/layout/PageHero";
+import SectionReveal from "@/components/ui/SectionReveal";
+import SectionTitle from "@/components/ui/SectionTitle";
 import SkillGroup from "@/components/ui/SkillGroup";
 
 export default function SkillsPage({ onAskAI, onNavigateSection }) {
@@ -45,3 +45,9 @@ export default function SkillsPage({ onAskAI, onNavigateSection }) {
     </div>
   );
 }
+
+
+
+
+
+

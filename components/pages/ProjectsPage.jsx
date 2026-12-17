@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useContent } from "@/components/ContentContext";
 import { Sparkles, ArrowRight } from "lucide-react";
 import ProjectCard from "@/components/ui/ProjectCard";
-import { PageHero } from "@/components/layout/PageHero";
-import { SectionReveal } from "@/components/ui/SectionReveal";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import PageHero from "@/components/layout/PageHero";
+import SectionReveal from "@/components/ui/SectionReveal";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 export default function ProjectsPage({ onAskAI, onNavigateSection }) {
   const { projects } = useContent();
@@ -34,3 +34,10 @@ export default function ProjectsPage({ onAskAI, onNavigateSection }) {
     </div>
   );
 }
+
+
+
+
+
+
+

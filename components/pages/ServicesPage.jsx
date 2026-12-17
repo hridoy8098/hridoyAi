@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useContent } from "@/components/ContentContext";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { PageHero } from "@/components/layout/PageHero";
-import { SectionReveal } from "@/components/ui/SectionReveal";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import PageHero from "@/components/layout/PageHero";
+import SectionReveal from "@/components/ui/SectionReveal";
+import SectionTitle from "@/components/ui/SectionTitle";
 import ServiceCard from "@/components/ui/ServiceCard";
 
 export default function ServicesPage({ onAskAI, onNavigateSection }) {
@@ -14,7 +14,7 @@ export default function ServicesPage({ onAskAI, onNavigateSection }) {
     <div className="fullscreen-content services-page">
       <PageHero
         title="Services"
-        subtitle="From full-stack products to production AI/ML — here is how I can help your team"
+        subtitle="From full-stack products to production AI/ML â€” here is how I can help your team"
         actions={
           <button type="button" className="btn-ghost small" onClick={() => onAskAI("What services do you offer?")}>
             <Sparkles size={14} />
@@ -46,3 +46,9 @@ export default function ServicesPage({ onAskAI, onNavigateSection }) {
     </div>
   );
 }
+
+
+
+
+
+
