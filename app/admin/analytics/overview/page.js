@@ -6,6 +6,48 @@ import { getAnalyticsSummary, getTrafficSources, getPageAnalytics, getDeviceAnal
 
 export const dynamic = "force-dynamic";
 
+function parseDateRange(range) {
+  const now = new Date();
+  let startDate, endDate;
+
+  switch (range) {
+    case 'today':
+      startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      break;
+    case 'yesterday':
+      startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      break;
+    case '7d':
+      startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+      endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      break;
+    case '30d':
+      startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29);
+      endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      break;
+    case '90d':
+      startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 89);
+      endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      break;
+    default:
+      // Custom range: format "YYYY-MM-DD,YYYY-MM-DD"
+      const [start, end] = range.split(',');
+      if (start && end) {
+        startDate = new Date(start);
+        endDate = new Date(end);
+        endDate.setDate(endDate.getDate() + 1); // Include end date
+      } else {
+        startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+        endDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      }
+  }
+
+  const formatDate = (d) => d.toISOString().split('T')[0];
+  return { startDate: formatDate(startDate), endDate: formatDate(endDate) };
+}
+
 export default async function AnalyticsOverviewPage() {
   const session = await getAdminSession().catch(() => null);
   if (!session) redirect("/admin/login");
@@ -14,16 +56,19 @@ export default async function AnalyticsOverviewPage() {
   let dbError = "";
 
   try {
+    const range = '7d';
+    const { startDate, endDate } = parseDateRange(range);
+    
     const [adminData, summary, traffic, pages, devices, geography, events, conversions, timeSeries] = await Promise.all([
       getAdminData(),
-      getAnalyticsSummary('7d'),
-      getTrafficSources('7d'),
-      getPageAnalytics('7d'),
-      getDeviceAnalytics('7d'),
-      getGeographicAnalytics('7d'),
-      getEventAnalytics('7d'),
-      getConversionAnalytics('7d'),
-      getTimeSeries('7d', 'visitors')
+      getAnalyticsSummary(startDate, endDate),
+      getTrafficSources(startDate, endDate),
+      getPageAnalytics(startDate, endDate),
+      getDeviceAnalytics(startDate, endDate),
+      getGeographicAnalytics(startDate, endDate),
+      getEventAnalytics(startDate, endDate),
+      getConversionAnalytics(startDate, endDate),
+      getTimeSeries(startDate, endDate, 'visitors')
     ]);
 
     initialData = {

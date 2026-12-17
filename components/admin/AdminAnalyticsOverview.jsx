@@ -39,7 +39,18 @@ import { formatRelative, formatDateTime, formatDuration } from "./utils";
 const STAT_ACCENTS = ["blue", "violet", "cyan", "amber", "mint", "red"];
 
 export default function AdminAnalyticsOverview({ data, range, onRangeChange, onRefresh }) {
-  const { summary, traffic, pages, devices, geography, events, conversions, timeSeries, liveSessions } = data;
+  const analytics = data?.analytics || {};
+  const { 
+    summary = { unique_visitors: 0, new_visitors: 0, returning_visitors: 0, sessions: 0, page_views: 0, avg_session_duration: 0, pages_per_session: 0, bounce_rate: 0, conversions: { total: 0, contact_form_submissions: 0, contact_button_clicks: 0, resume_downloads: 0, project_demo_clicks: 0, hire_me_clicks: 0, whatsapp_clicks: 0, email_clicks: 0 } },
+    traffic = [],
+    pages = [],
+    devices = { byDevice: [], byBrowser: [], byOS: [] },
+    geography = [],
+    events = [],
+    conversions = [],
+    timeSeries = [],
+    liveSessions = []
+  } = analytics;
 
   const stats = [
     {
